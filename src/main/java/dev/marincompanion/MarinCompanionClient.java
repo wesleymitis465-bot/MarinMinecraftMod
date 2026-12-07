@@ -1,9 +1,9 @@
 package dev.marincompanion;
 
+import dev.marincompanion.client.MarinModelLayers;
+import dev.marincompanion.client.MarinRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.state.EntityRenderState;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -13,16 +13,8 @@ public final class MarinCompanionClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        EntityRendererRegistry.register(
-                MarinEntityTypes.MARIN,
-                context -> new EntityRenderer<MarinEntity, EntityRenderState>(context) {
-                    @Override
-                    public EntityRenderState createRenderState() {
-                        return new EntityRenderState();
-                    }
-                }
-        );
-
-        LOGGER.info("Marin Companion client renderer registered.");
+        MarinModelLayers.register();
+        EntityRendererRegistry.register(MarinEntityTypes.MARIN, MarinRenderer::new);
+        LOGGER.info("Marin's 3D model and renderer registered.");
     }
 }
