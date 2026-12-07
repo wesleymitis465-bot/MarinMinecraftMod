@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "marincompanion",
+  "version": "${version}",
+  "name": "Marin Companion",
+  "description": "A client-side companion mod featuring Marin Kitagawa.",
+  "authors": ["Marin Companion"],
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.marincompanion.MarinCompanionClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
