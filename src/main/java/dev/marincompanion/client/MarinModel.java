@@ -19,7 +19,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
 
         // Head and face
         root.addOrReplaceChild("head",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-4, -8, -4, 8, 8, 8),
+                CubeListBuilder.create().texOffs(96, 64).addBox(-4, -8, -4, 8, 8, 8),
                 PartPose.ZERO);
 
         // Hair cap and long side locks. Pink end-cubes are separate so the
@@ -28,29 +28,29 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(32, 0).addBox(-4.5F, -9.2F, -4.5F, 9, 3, 9),
                 PartPose.ZERO);
         root.addOrReplaceChild("front_left_hair",
-                CubeListBuilder.create().texOffs(64, 0).addBox(-4.7F, -6.5F, -4.8F, 2, 8, 2),
+                CubeListBuilder.create().texOffs(32, 0).addBox(-4.7F, -6.5F, -4.8F, 2, 8, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("front_right_hair",
-                CubeListBuilder.create().texOffs(64, 32).addBox(2.7F, -6.5F, -4.8F, 2, 8, 2),
+                CubeListBuilder.create().texOffs(64, 0).addBox(2.7F, -6.5F, -4.8F, 2, 8, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("back_left_hair",
-                CubeListBuilder.create().texOffs(96, 0).addBox(-4.7F, -6.5F, 2.8F, 2, 10, 2),
+                CubeListBuilder.create().texOffs(32, 0).addBox(-4.7F, -6.5F, 2.8F, 2, 10, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("back_right_hair",
-                CubeListBuilder.create().texOffs(96, 32).addBox(2.7F, -6.5F, 2.8F, 2, 10, 2),
+                CubeListBuilder.create().texOffs(64, 0).addBox(2.7F, -6.5F, 2.8F, 2, 10, 2),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("front_left_tip",
-                CubeListBuilder.create().texOffs(64, 64).addBox(-4.7F, -0.2F, -4.8F, 2, 2, 2),
+                CubeListBuilder.create().texOffs(0, 32).addBox(-4.7F, -0.2F, -4.8F, 2, 2, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("front_right_tip",
-                CubeListBuilder.create().texOffs(64, 96).addBox(2.7F, -0.2F, -4.8F, 2, 2, 2),
+                CubeListBuilder.create().texOffs(0, 32).addBox(2.7F, -0.2F, -4.8F, 2, 2, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("back_left_tip",
-                CubeListBuilder.create().texOffs(96, 64).addBox(-4.7F, 1.8F, 2.8F, 2, 2, 2),
+                CubeListBuilder.create().texOffs(0, 32).addBox(-4.7F, 1.8F, 2.8F, 2, 2, 2),
                 PartPose.ZERO);
         root.addOrReplaceChild("back_right_tip",
-                CubeListBuilder.create().texOffs(96, 96).addBox(2.7F, 1.8F, 2.8F, 2, 2, 2),
+                CubeListBuilder.create().texOffs(0, 32).addBox(2.7F, 1.8F, 2.8F, 2, 2, 2),
                 PartPose.ZERO);
 
         // White blouse, navy school jacket, red tie and pleated dark skirt.
@@ -74,7 +74,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(32, 96).addBox(-2, 0, -2, 4, 11, 4),
                 PartPose.offset(5, 1, 0));
         root.addOrReplaceChild("left_leg",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-2, 0, -2, 4, 12, 4),
+                CubeListBuilder.create().texOffs(96, 64).addBox(-2, 0, -2, 4, 12, 4),
                 PartPose.offset(-2, 12, 0));
         root.addOrReplaceChild("right_leg",
                 CubeListBuilder.create().texOffs(32, 0).addBox(-2, 0, -2, 4, 12, 4),
