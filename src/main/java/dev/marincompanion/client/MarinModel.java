@@ -12,7 +12,8 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 /**
  * Reference-based Marin model. The selected 64x64 skin is the actual texture
  * atlas; geometry adds a larger anime-inspired head, layered hair, side locks,
- * school collar/tie, skirt panels and separate limbs.
+ * school collar/tie, skirt panels and separate limbs. All parts share a
+ * continuous feet-to-head coordinate layout to prevent floating sections.
  */
 public final class MarinModel extends EntityModel<MarinRenderState> {
     public MarinModel(ModelPart root) {
@@ -28,7 +29,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-3.65F, -7.3F, -3.55F, 7.3F, 7.3F, 7.1F,
                                 new CubeDeformation(0.0F)),
-                PartPose.offset(0, 1.0F, 0));
+                PartPose.offset(0, 0.0F, 0));
 
         // Hair cap and layered fringe use the skin's outer-head UV region.
         head.addOrReplaceChild("hair_cap",
@@ -65,7 +66,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(16, 16)
                         .addBox(-3.0F, 0.0F, -1.75F, 6.0F, 9.2F, 3.5F),
-                PartPose.offset(0, 8.0F, 0));
+                PartPose.offset(0, 0.0F, 0));
         root.addOrReplaceChild("neck",
                 CubeListBuilder.create().texOffs(0, 0)
                         .addBox(-1.0F, -0.3F, -0.9F, 2.0F, 1.8F, 1.8F),
@@ -85,18 +86,18 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(40, 16)
                         .addBox(-1.05F, 0.0F, -1.05F, 2.1F, 8.5F, 2.1F),
-                PartPose.offset(-3.75F, 8.4F, 0));
+                PartPose.offset(-3.75F, 0.0F, 0));
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(32, 48)
                         .addBox(-1.05F, 0.0F, -1.05F, 2.1F, 8.5F, 2.1F),
-                PartPose.offset(3.75F, 8.4F, 0));
+                PartPose.offset(3.75F, 0.0F, 0));
 
         // Plaid skirt volume with individually raised pleat strips.
         PartDefinition skirt = root.addOrReplaceChild("skirt",
                 CubeListBuilder.create().texOffs(16, 16)
                         .addBox(-3.45F, 0.0F, -2.25F, 6.9F, 4.0F, 4.5F,
                                 new CubeDeformation(0.08F)),
-                PartPose.offset(0, 16.8F, 0));
+                PartPose.offset(0, 9.2F, 0));
         for (int i = 0; i < 5; i++) {
             float x = -2.8F + i * 1.4F;
             skirt.addOrReplaceChild("pleat_" + i,
@@ -108,11 +109,11 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         root.addOrReplaceChild("left_leg",
                 CubeListBuilder.create().texOffs(0, 16)
                         .addBox(-1.05F, 0.0F, -1.05F, 2.1F, 10.5F, 2.1F),
-                PartPose.offset(-1.45F, 20.0F, 0));
+                PartPose.offset(-1.45F, 13.2F, 0));
         root.addOrReplaceChild("right_leg",
                 CubeListBuilder.create().texOffs(16, 48)
                         .addBox(-1.05F, 0.0F, -1.05F, 2.1F, 10.5F, 2.1F),
-                PartPose.offset(1.45F, 20.0F, 0));
+                PartPose.offset(1.45F, 13.2F, 0));
 
         return LayerDefinition.create(mesh, 64, 64);
     }
