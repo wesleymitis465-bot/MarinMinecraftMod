@@ -215,6 +215,17 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         leftLeg.xRot = (float) Math.cos(swing + Math.PI) * 1.4F * amount;
         rightArm.zRot = 0.0F;
         leftArm.zRot = 0.0F;
+        rightLeg.zRot = 0.0F;
+        leftLeg.zRot = 0.0F;
+        if (state.sitting) {
+            // A relaxed seated pose: legs angle forward and arms rest closer to the body.
+            rightLeg.xRot = -1.15F;
+            leftLeg.xRot = -1.15F;
+            rightLeg.zRot = 0.12F;
+            leftLeg.zRot = -0.12F;
+            rightArm.xRot = -0.35F;
+            leftArm.xRot = -0.35F;
+        }
         float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
         sideHairLeft.zRot = hairSway;
         sideHairRight.zRot = -hairSway;
