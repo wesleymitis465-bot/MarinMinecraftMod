@@ -60,3 +60,5 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Activities include Explore, Cosplay, and Relax, each with its own dialogue and friendship reward.
 - Friendship stages change Marin's dialogue; her mood, conversations, gifts, and completed activities are tracked.
 - Use `/marin name <name>` to give Marin a custom visible name.
+
+- Marin's idle and walking animations include subtle breathing, body sway, skirt movement, head tilt, and hair motion.
