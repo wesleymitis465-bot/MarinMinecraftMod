@@ -6,6 +6,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
+import com.mojang.brigadier.arguments.StringArgumentType;
 
 import java.util.Comparator;
 
@@ -39,6 +40,22 @@ public final class MarinCommands {
                         .then(Commands.literal("explore").executes(context -> run(context.getSource(), "activity_explore")))
                         .then(Commands.literal("cosplay").executes(context -> run(context.getSource(), "activity_cosplay")))
                         .then(Commands.literal("relax").executes(context -> run(context.getSource(), "activity_relax"))))
+                .then(Commands.literal("name")
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(context -> {
+                            Player player = context.getSource().getPlayerOrException();
+                            MarinEntity marin = findNearby(player);
+                            if (marin == null) return missingMarin(player);
+                            String chosenName = StringArgumentType.getString(context, "name").trim();
+                            if (chosenName.isEmpty()) {
+                                player.sendSystemMessage(Component.literal("Choose a name after /marin name."));
+                                return 0;
+                            }
+                            if (chosenName.length() > 32) chosenName = chosenName.substring(0, 32);
+                            marin.setCustomName(Component.literal(chosenName));
+                            marin.setCustomNameVisible(true);
+                            player.sendSystemMessage(Component.literal("Marin's name is now " + chosenName + "."));
+                            return 1;
+                        })))
                 .then(Commands.literal("status").executes(context -> run(context.getSource(), "status")))
                 .then(Commands.literal("friendship").executes(context -> run(context.getSource(), "friendship")))
                 .then(Commands.literal("gifts").executes(context -> run(context.getSource(), "gifts"))));
