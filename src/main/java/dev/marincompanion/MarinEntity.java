@@ -30,6 +30,10 @@ public final class MarinEntity extends PathfinderMob {
         super(entityType, level);
     }
 
+    public MarinAppearance.Outfit getOutfit() {
+        return outfit;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 24.0)
