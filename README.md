@@ -51,3 +51,5 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Completed activity totals are saved with Marin.
 - The gift guide now lists every gift category and Marin's preference for it.
 - Commands: `/marin activity explore`, `/marin activity cosplay`, and `/marin activity relax`.
+
+- Custom name: `/marin name <name>` changes Marin's visible name (up to 32 characters).
