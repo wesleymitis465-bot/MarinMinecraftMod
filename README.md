@@ -36,3 +36,10 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Minecraft: 26.2
 - Mod loader: Fabric
 - Java: 25
+
+
+### Expanded companion controls
+- The clickable `/marin menu` now includes direct buttons for each outfit and a status view.
+- Outfit commands: `/marin outfit school`, `/marin outfit casual`, `/marin outfit summer`, `/marin outfit cosplay`.
+- `/marin status` reports mood, follow/sit state, friendship, conversations, gifts, and outfit.
+- `/marin friendship` reports progress toward the next friendship stage.
