@@ -56,6 +56,8 @@ public final class MarinCompanionData {
 
     public InteractionResult talk() {
         talks++;
+        // A successful conversation should award the +1 shown in the dialogue result.
+        addFriendship(1);
         mood = friendship >= 100 ? Mood.HAPPY : friendship >= 30 ? Mood.CALM : Mood.SHY;
         String line;
         if (friendship >= 400) line = "Hey! I was hoping we'd hang out today. Got any new cosplay ideas?";
