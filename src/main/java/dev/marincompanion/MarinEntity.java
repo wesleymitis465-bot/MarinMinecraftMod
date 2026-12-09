@@ -89,16 +89,6 @@ public final class MarinEntity extends PathfinderMob {
             return InteractionResult.SUCCESS;
         }
 
-        // Dye is used as an outfit selector; each use cycles the available looks.
-        if (itemId.contains("dye") || itemId.contains("armor_trim")) {
-            MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
-            outfit = outfits[(outfit.ordinal() + 1) % outfits.length];
-            if (!player.getAbilities().instabuild) held.shrink(1);
-            player.sendSystemMessage(Component.literal("Marin: Outfit selection changed to "
-                    + outfit.name().replace('_', ' ').toLowerCase() + "."));
-            return InteractionResult.SUCCESS;
-        }
-
         if (!held.isEmpty()) {
             MarinCompanionData.Gift gift = MarinCompanionData.giftFromItemId(itemId);
             MarinCompanionData.InteractionResult result = companionData.giveGift(gift);
@@ -114,7 +104,7 @@ public final class MarinEntity extends PathfinderMob {
         player.sendSystemMessage(Component.literal("Friendship: " + companionData.getFriendshipStage()
                 + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
         player.sendSystemMessage(Component.literal("Companion controls: hold a clock to toggle follow/stay, "
-                + "a stick to sit/stand, a book for help, or dye to change outfits."));
+                + "a stick to sit/stand, or a book to open the controls. Use Change Outfit in the menu."));
         return InteractionResult.SUCCESS;
     }
 
@@ -177,7 +167,8 @@ public final class MarinEntity extends PathfinderMob {
             case "gifts" -> {
                 player.sendSystemMessage(Component.literal("Marin's favorite gifts: cosmetics, fabric, "
                         + "amethyst, sweets, flowers, books, and music."));
-                player.sendSystemMessage(Component.literal("Try offering one directly to her."));
+                player.sendSystemMessage(Component.literal("Gifts received so far: " + companionData.getGiftsReceived()));
+                player.sendSystemMessage(Component.literal("Dyes and armor trims count as cosmetic gifts; outfit changes are in this menu."));
             }
             default -> player.sendSystemMessage(Component.literal("Unknown Marin menu action."));
         }
@@ -208,6 +199,7 @@ public final class MarinEntity extends PathfinderMob {
         super.addAdditionalSaveData(output);
         output.putInt("MarinFriendship", companionData.getFriendship());
         output.putInt("MarinTalks", companionData.getTalks());
+        output.putInt("MarinGiftsReceived", companionData.getGiftsReceived());
         output.putInt("MarinStaying", staying ? 1 : 0);
         output.putInt("MarinSitting", sitting ? 1 : 0);
         output.putInt("MarinOutfit", outfit.ordinal());
@@ -219,6 +211,7 @@ public final class MarinEntity extends PathfinderMob {
         super.readAdditionalSaveData(input);
         companionData.setFriendship(input.getInt("MarinFriendship").orElse(0));
         companionData.setTalks(input.getInt("MarinTalks").orElse(0));
+        companionData.setGiftsReceived(input.getInt("MarinGiftsReceived").orElse(0));
         staying = input.getInt("MarinStaying").orElse(0) != 0;
         sitting = input.getInt("MarinSitting").orElse(0) != 0;
         int savedOutfit = input.getInt("MarinOutfit").orElse(0);
