@@ -127,8 +127,18 @@ public final class MarinEntity extends PathfinderMob {
         player.sendSystemMessage(menuButton("Friendship", "/marin friendship", ChatFormatting.GOLD)
                 .append(Component.literal("   "))
                 .append(menuButton("Gift preferences", "/marin gifts", ChatFormatting.BLUE)));
+        player.sendSystemMessage(Component.literal("OUTFITS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
+                .append(Component.literal("  "))
+                .append(menuButton("School", "/marin outfit school", outfit == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
+                .append(Component.literal(" "))
+                .append(menuButton("Casual", "/marin outfit casual", outfit == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
+        player.sendSystemMessage(menuButton("Summer", "/marin outfit summer", outfit == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
+                .append(Component.literal(" "))
+                .append(menuButton("Cosplay", "/marin outfit cosplay", outfit == MarinAppearance.Outfit.COSPLAY ? ChatFormatting.GREEN : ChatFormatting.GRAY))
+                .append(Component.literal("   "))
+                .append(menuButton("Status", "/marin status", ChatFormatting.AQUA)));
         player.sendSystemMessage(Component.literal("Current outfit: "
-                + outfit.name().replace('_', ' ').toLowerCase().replace('_', ' '))
+                + outfit.name().replace('_', ' ').toLowerCase())
                 .withStyle(ChatFormatting.GRAY));
         player.sendSystemMessage(Component.literal("Tip: click any green/colored option above.")
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
@@ -168,9 +178,27 @@ public final class MarinEntity extends PathfinderMob {
                 player.sendSystemMessage(Component.literal("Marin's outfit is now "
                         + outfit.name().replace('_', ' ').toLowerCase() + "."));
             }
-            case "friendship" -> player.sendSystemMessage(Component.literal("Friendship: "
-                    + companionData.getFriendshipStage() + " ("
-                    + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
+            case "outfit_school" -> setOutfit(player, MarinAppearance.Outfit.SCHOOL_UNIFORM);
+            case "outfit_casual" -> setOutfit(player, MarinAppearance.Outfit.CASUAL);
+            case "outfit_summer" -> setOutfit(player, MarinAppearance.Outfit.SUMMER);
+            case "outfit_cosplay" -> setOutfit(player, MarinAppearance.Outfit.COSPLAY);
+            case "status" -> {
+                player.sendSystemMessage(Component.literal("MARIN'S STATUS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+                player.sendSystemMessage(Component.literal("Mood: " + companionData.getMood().name().toLowerCase()
+                        + "  |  " + (sitting ? "Sitting" : staying ? "Staying" : "Following")));
+                player.sendSystemMessage(Component.literal("Friendship: " + companionData.getFriendshipStage()
+                        + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
+                player.sendSystemMessage(Component.literal("Conversations: " + companionData.getTalks()
+                        + "  |  Gifts received: " + companionData.getGiftsReceived()));
+                player.sendSystemMessage(Component.literal("Outfit: " + outfit.name().replace('_', ' ').toLowerCase()));
+            }
+            case "friendship" -> {
+                int points = companionData.getFriendship();
+                int progress = companionData.getProgressToNextStage();
+                player.sendSystemMessage(Component.literal("Friendship: " + companionData.getFriendshipStage()
+                        + " (" + points + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
+                player.sendSystemMessage(Component.literal("Progress toward next stage: " + progress + "%"));
+            }
             case "gifts" -> {
                 player.sendSystemMessage(Component.literal("Marin's favorite gifts: cosmetics, fabric, "
                         + "amethyst, sweets, flowers, books, and music."));
@@ -179,6 +207,12 @@ public final class MarinEntity extends PathfinderMob {
             }
             default -> player.sendSystemMessage(Component.literal("Unknown Marin menu action."));
         }
+    }
+
+    private void setOutfit(Player player, MarinAppearance.Outfit selected) {
+        outfit = selected;
+        player.sendSystemMessage(Component.literal("Marin changed into her "
+                + selected.name().replace('_', ' ').toLowerCase() + " outfit!"));
     }
 
     @Override
