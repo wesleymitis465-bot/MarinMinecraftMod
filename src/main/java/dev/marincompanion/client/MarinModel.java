@@ -16,6 +16,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
  */
 public final class MarinModel extends EntityModel<MarinRenderState> {
     private final ModelPart head;
+    private final ModelPart skirt;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
     private final ModelPart rightLeg;
@@ -24,6 +25,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     public MarinModel(ModelPart root) {
         super(root);
         this.head = root.getChild("head");
+        this.skirt = root.getChild("skirt");
         this.rightArm = root.getChild("right_arm");
         this.leftArm = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
@@ -69,11 +71,15 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                         .texOffs(16, 32)
                         .addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F,
                                 new CubeDeformation(0.25F))
-                        .texOffs(0, 32)
-                        .addBox(-4.4F, 8.5F, -2.4F, 8.8F, 4.5F, 4.8F,
-                                new CubeDeformation(0.15F))
                         .texOffs(0, 0)
                         .addBox(-1.5F, 0.0F, -2.15F, 3.0F, 2.0F, 0.3F),
+                PartPose.ZERO);
+
+        // Separate skirt layer lets the selected outfit alter Marin's silhouette.
+        root.addOrReplaceChild("skirt",
+                CubeListBuilder.create().texOffs(0, 32)
+                        .addBox(-4.4F, 8.5F, -2.4F, 8.8F, 4.5F, 4.8F,
+                                new CubeDeformation(0.15F)),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("right_arm",
@@ -114,6 +120,14 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     @Override
     public void setupAnim(MarinRenderState state) {
         super.setupAnim(state);
+
+        // Outfit choices have visible model differences even when using one skin atlas.
+        switch (state.outfit) {
+            case SCHOOL_UNIFORM -> { skirt.xScale = 1.0F; skirt.yScale = 1.0F; }
+            case CASUAL -> { skirt.xScale = 0.92F; skirt.yScale = 0.82F; }
+            case SUMMER -> { skirt.xScale = 0.96F; skirt.yScale = 0.68F; }
+            case COSPLAY -> { skirt.xScale = 1.16F; skirt.yScale = 1.08F; }
+        }
 
         // Head follows the entity's look direction.
         head.yRot = state.yRot * ((float) Math.PI / 180.0F);
