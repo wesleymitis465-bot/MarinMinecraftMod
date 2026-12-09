@@ -16,6 +16,7 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
  */
 public final class MarinModel extends EntityModel<MarinRenderState> {
     private final ModelPart head;
+    private final ModelPart body;
     private final ModelPart skirt;
     private final ModelPart rightArm;
     private final ModelPart leftArm;
@@ -34,6 +35,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     public MarinModel(ModelPart root) {
         super(root);
         this.head = root.getChild("head");
+        this.body = root.getChild("body");
         this.skirt = root.getChild("skirt");
         this.rightArm = root.getChild("right_arm");
         this.leftArm = root.getChild("left_arm");
@@ -202,6 +204,11 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
             case COSPLAY -> { skirt.xScale = 1.16F; skirt.yScale = 1.08F; }
         }
 
+        // Subtle idle breathing and cloth movement keep Marin from looking frozen.
+        float idle = (float) Math.sin(state.ageInTicks * 0.09F);
+        body.y = idle * 0.12F;
+        skirt.y = idle * 0.08F;
+
         // Head follows the entity's look direction.
         head.yRot = state.yRot * ((float) Math.PI / 180.0F);
         head.xRot = state.xRot * ((float) Math.PI / 180.0F);
@@ -217,6 +224,10 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         leftArm.zRot = 0.0F;
         rightLeg.zRot = 0.0F;
         leftLeg.zRot = 0.0F;
+        if (!state.sitting && amount < 0.08F) {
+            rightArm.xRot += idle * 0.035F;
+            leftArm.xRot -= idle * 0.035F;
+        }
         if (state.sitting) {
             // A relaxed seated pose: legs angle forward and arms rest closer to the body.
             rightLeg.xRot = -1.15F;
