@@ -135,22 +135,31 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         root.addOrReplaceChild("school_details",
                 CubeListBuilder.create().texOffs(0, 32)
                         .addBox(-4.25F, 0.0F, -2.35F, 8.5F, 7.0F, 0.5F)
-                        .addBox(-1.0F, 0.0F, -2.65F, 2.0F, 4.0F, 0.35F),
+                        .addBox(-1.0F, 0.0F, -2.65F, 2.0F, 4.0F, 0.35F)
+                        .addBox(-1.5F, 1.4F, -2.95F, 3.0F, 1.5F, 0.45F)
+                        .addBox(-0.55F, 2.8F, -3.0F, 1.1F, 1.4F, 0.4F),
                 PartPose.ZERO);
         root.addOrReplaceChild("casual_details",
                 CubeListBuilder.create().texOffs(16, 32)
                         .addBox(-4.3F, 0.0F, -2.3F, 8.6F, 8.0F, 0.6F,
-                                new CubeDeformation(0.12F)),
+                                new CubeDeformation(0.12F))
+                        .addBox(-3.7F, -1.0F, 1.65F, 7.4F, 5.0F, 1.0F)
+                        .addBox(-1.3F, 5.2F, -2.75F, 2.6F, 2.0F, 0.45F),
                 PartPose.ZERO);
         root.addOrReplaceChild("summer_details",
                 CubeListBuilder.create().texOffs(16, 32)
-                        .addBox(-3.8F, 1.0F, -2.25F, 7.6F, 5.0F, 0.5F),
+                        .addBox(-3.8F, 1.0F, -2.25F, 7.6F, 5.0F, 0.5F)
+                        .addBox(-3.2F, 0.0F, -2.65F, 1.0F, 5.5F, 0.45F)
+                        .addBox(2.2F, 0.0F, -2.65F, 1.0F, 5.5F, 0.45F)
+                        .addBox(-2.2F, 5.6F, -2.7F, 4.4F, 0.7F, 0.4F),
                 PartPose.ZERO);
         root.addOrReplaceChild("cosplay_details",
                 CubeListBuilder.create().texOffs(0, 32)
                         .addBox(-5.0F, -0.2F, -2.5F, 10.0F, 3.0F, 0.8F)
                         .addBox(-5.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F)
-                        .addBox(4.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F),
+                        .addBox(4.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F)
+                        .addBox(-5.8F, 1.0F, 1.2F, 11.6F, 7.0F, 1.0F)
+                        .addBox(-2.0F, -2.0F, -2.8F, 4.0F, 1.8F, 0.5F),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("right_arm",
