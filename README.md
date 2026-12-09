@@ -62,3 +62,9 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Use `/marin name <name>` to give Marin a custom visible name.
 
 - Marin's idle and walking animations include subtle breathing, body sway, skirt movement, head tilt, and hair motion.
+
+
+### Multiplayer visual synchronization
+- Marin's selected outfit is synchronized through entity data so nearby clients see outfit changes.
+- Sitting and staying states are also synchronized, keeping her pose and movement behavior consistent for other players.
+- These states continue to be saved with the entity when the world is saved.
