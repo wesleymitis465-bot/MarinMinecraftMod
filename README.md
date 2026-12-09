@@ -21,7 +21,7 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Stick: toggle sit/stand
 - Any other item: give it as a gift
 - Companion menu: change outfits, view friendship, and see gift preferences
-- Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, and `/marin gifts`
+- Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, `/marin gifts`, `/marin status`, `/marin activity explore|cosplay|relax`, and `/marin name <name>`
 - Summon command: `/summon marincompanion:marin`
 
 ## Current limitations
@@ -53,3 +53,10 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Commands: `/marin activity explore`, `/marin activity cosplay`, and `/marin activity relax`.
 
 - Custom name: `/marin name <name>` changes Marin's visible name (up to 32 characters).
+
+
+### Companion behavior and progression
+- Marin remembers the last player who interacted with her and prioritizes following that player when they are available.
+- Activities include Explore, Cosplay, and Relax, each with its own dialogue and friendship reward.
+- Friendship stages change Marin's dialogue; her mood, conversations, gifts, and completed activities are tracked.
+- Use `/marin name <name>` to give Marin a custom visible name.
