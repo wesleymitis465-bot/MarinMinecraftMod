@@ -1,28 +1,38 @@
 # Marin Companion
 
-A client-side Minecraft Fabric mod for Minecraft Java 26.2, featuring Marin Kitagawa as an in-game companion.
+A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 
-## Planned features
+## Current features
 
-- A custom 3D Marin character model based on the supplied Minecraft skin reference
-- Blonde hair with clearly visible pink dip-dyed ends on the long front and back strands
-- Companion follow, stay, and interaction behaviors
-- Dialogue and friendship progression
-- Gift interactions and companion reactions
-- Outfit selection, idle animations, and a simple companion GUI
+- Marin entity and spawn egg, available in the Spawn Eggs creative tab
+- Custom 3D model with long blonde hair, layered hair locks, and pink-tip texture support
+- Follow and stay behavior, plus sit/stand commands
+- Right-click interaction: talk, give gifts, or use a book to open the clickable companion menu
+- Friendship stages, dialogue, mood changes, and gift reactions
+- Gift preferences and a saved gift counter
+- Four selectable outfit states: school uniform, casual, summer, and cosplay
+- Saved friendship, talks, gifts, mood, stay/sit state, and outfit when the world is saved
 
-## Current implementation
+## Controls
 
-- Friendship progression, moods, dialogue, and gift preference rules
-- Shared appearance palette and outfit identifiers for the future model renderer
-- Pink hair-tip requirements defined for the long front and back hair sections
+- Empty hand: talk to Marin and see friendship progress
+- Book or written book: open the companion menu
+- Clock: toggle follow/stay
+- Stick: toggle sit/stand
+- Any other item: give it as a gift
+- Companion menu: change outfits, view friendship, and see gift preferences
+- Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, and `/marin gifts`
+- Summon command: `/summon marincompanion:marin`
 
-The appearance palette is implementation data, not a finished rendered 3D model yet.
+## Current limitations
+
+- The companion menu is a clickable chat menu. The experimental full-screen menu is not currently connected because the target Minecraft 26.2 client API differs from the earlier screen implementation.
+- Outfit options currently change the model's outfit state and visible geometry; they do not yet have four separate fully textured clothing skins.
+- Follow behavior currently follows the nearest player rather than a saved owner.
+- The model and interactions still need in-game visual and multiplayer testing.
 
 ## Development
 
 - Minecraft: 26.2
 - Mod loader: Fabric
 - Java: 25
-
-This repository is separate from BrewBook.
