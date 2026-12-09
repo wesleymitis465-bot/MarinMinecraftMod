@@ -8,6 +8,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -24,22 +27,52 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 public final class MarinEntity extends PathfinderMob {
     private final MarinCompanionData companionData = new MarinCompanionData();
-    private boolean staying;
-    private boolean sitting;
+    private static final EntityDataAccessor<Boolean> DATA_STAYING =
+            SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_SITTING =
+            SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Integer> DATA_OUTFIT =
+            SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.INT);
+
     private int followRefresh;
     private String followTargetId = "";
-    private MarinAppearance.Outfit outfit = MarinAppearance.DEFAULT_OUTFIT;
 
     public MarinEntity(EntityType<? extends MarinEntity> entityType, Level level) {
         super(entityType, level);
     }
 
     public MarinAppearance.Outfit getOutfit() {
-        return outfit;
+        MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
+        int index = this.entityData.get(DATA_OUTFIT);
+        return outfits[Math.max(0, Math.min(outfits.length - 1, index))];
     }
 
     public boolean isMarinSitting() {
-        return sitting;
+        return this.entityData.get(DATA_SITTING);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        super.defineSynchedData(builder);
+        builder.define(DATA_STAYING, false);
+        builder.define(DATA_SITTING, false);
+        builder.define(DATA_OUTFIT, MarinAppearance.DEFAULT_OUTFIT.ordinal());
+    }
+
+    private boolean isStaying() {
+        return this.entityData.get(DATA_STAYING);
+    }
+
+    private void setStaying(boolean value) {
+        this.entityData.set(DATA_STAYING, value);
+    }
+
+    private void setSitting(boolean value) {
+        this.entityData.set(DATA_SITTING, value);
+    }
+
+    private void setOutfit(MarinAppearance.Outfit value) {
+        this.entityData.set(DATA_OUTFIT, value.ordinal());
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -73,19 +106,19 @@ public final class MarinEntity extends PathfinderMob {
 
         // Clock: follow/stay. Stick: sit/stand. Book: show the companion controls.
         if (itemId.endsWith(":clock")) {
-            staying = !staying;
-            sitting = false;
+            setStaying(!isStaying());
+            setSitting(false);
             this.getNavigation().stop();
-            player.sendSystemMessage(Component.literal(staying
+            player.sendSystemMessage(Component.literal(isStaying()
                     ? "Marin: I'll wait here until you ask me to follow."
                     : "Marin: Okay! I'll come with you."));
             return InteractionResult.SUCCESS;
         }
         if (itemId.endsWith(":stick")) {
-            sitting = !sitting;
-            staying = sitting;
+            setSitting(!isMarinSitting());
+            setStaying(isMarinSitting());
             this.getNavigation().stop();
-            player.sendSystemMessage(Component.literal(sitting
+            player.sendSystemMessage(Component.literal(isMarinSitting()
                     ? "Marin: This spot looks nice. I'll sit for a bit."
                     : "Marin: Ready! Let's go."));
             return InteractionResult.SUCCESS;
@@ -120,8 +153,8 @@ public final class MarinEntity extends PathfinderMob {
         player.sendSystemMessage(Component.literal("Choose an action:"));
         player.sendSystemMessage(menuButton("Talk", "/marin talk", ChatFormatting.GREEN)
                 .append(Component.literal("   "))
-                .append(menuButton(staying ? "Follow me" : "Stay here", "/marin follow", ChatFormatting.AQUA)));
-        player.sendSystemMessage(menuButton(sitting ? "Stand up" : "Sit down", "/marin sit", ChatFormatting.YELLOW)
+                .append(menuButton(isStaying() ? "Follow me" : "Stay here", "/marin follow", ChatFormatting.AQUA)));
+        player.sendSystemMessage(menuButton(isMarinSitting() ? "Stand up" : "Sit down", "/marin sit", ChatFormatting.YELLOW)
                 .append(Component.literal("   "))
                 .append(menuButton("Change outfit", "/marin outfit", ChatFormatting.LIGHT_PURPLE)));
         player.sendSystemMessage(menuButton("Friendship", "/marin friendship", ChatFormatting.GOLD)
@@ -136,7 +169,7 @@ public final class MarinEntity extends PathfinderMob {
                 .append(menuButton("Relax", "/marin activity relax", ChatFormatting.YELLOW)));
         player.sendSystemMessage(Component.literal("OUTFITS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
                 .append(Component.literal("  "))
-                .append(menuButton("School", "/marin outfit school", outfit == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
+                .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
                 .append(Component.literal(" "))
                 .append(menuButton("Casual", "/marin outfit casual", outfit == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
         player.sendSystemMessage(menuButton("Summer", "/marin outfit summer", outfit == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
@@ -145,7 +178,7 @@ public final class MarinEntity extends PathfinderMob {
                 .append(Component.literal("   "))
                 .append(menuButton("Status", "/marin status", ChatFormatting.AQUA)));
         player.sendSystemMessage(Component.literal("Current outfit: "
-                + outfit.name().replace('_', ' ').toLowerCase())
+                + getOutfit().name().replace('_', ' ').toLowerCase())
                 .withStyle(ChatFormatting.GRAY));
         player.sendSystemMessage(Component.literal("Tip: click any green/colored option above.")
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
@@ -181,7 +214,7 @@ public final class MarinEntity extends PathfinderMob {
             }
             case "outfit" -> {
                 MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
-                outfit = outfits[(outfit.ordinal() + 1) % outfits.length];
+                setOutfit(outfits[(getOutfit().ordinal() + 1) % outfits.length]);
                 player.sendSystemMessage(Component.literal("Marin's outfit is now "
                         + outfit.name().replace('_', ' ').toLowerCase() + "."));
             }
@@ -230,7 +263,7 @@ public final class MarinEntity extends PathfinderMob {
     }
 
     private void setOutfit(Player player, MarinAppearance.Outfit selected) {
-        outfit = selected;
+        setOutfit(selected);
         player.sendSystemMessage(Component.literal("Marin changed into her "
                 + selected.name().replace('_', ' ').toLowerCase() + " outfit!"));
     }
@@ -239,7 +272,7 @@ public final class MarinEntity extends PathfinderMob {
     public void tick() {
         super.tick();
         if (this.level().isClientSide()) return;
-        if (staying || sitting) {
+        if (isStaying() || isMarinSitting()) {
             this.getNavigation().stop();
             return;
         }
@@ -270,9 +303,9 @@ public final class MarinEntity extends PathfinderMob {
         output.putInt("MarinTalks", companionData.getTalks());
         output.putInt("MarinGiftsReceived", companionData.getGiftsReceived());
         output.putInt("MarinActivitiesCompleted", companionData.getActivitiesCompleted());
-        output.putInt("MarinStaying", staying ? 1 : 0);
-        output.putInt("MarinSitting", sitting ? 1 : 0);
-        output.putInt("MarinOutfit", outfit.ordinal());
+        output.putInt("MarinStaying", isStaying() ? 1 : 0);
+        output.putInt("MarinSitting", isMarinSitting() ? 1 : 0);
+        output.putInt("MarinOutfit", getOutfit().ordinal());
         output.putString("MarinFollowTarget", followTargetId);
         output.putString("MarinMood", companionData.getMood().name());
     }
@@ -284,12 +317,12 @@ public final class MarinEntity extends PathfinderMob {
         companionData.setTalks(input.getInt("MarinTalks").orElse(0));
         companionData.setGiftsReceived(input.getInt("MarinGiftsReceived").orElse(0));
         companionData.setActivitiesCompleted(input.getInt("MarinActivitiesCompleted").orElse(0));
-        staying = input.getInt("MarinStaying").orElse(0) != 0;
-        sitting = input.getInt("MarinSitting").orElse(0) != 0;
+        setStaying(input.getInt("MarinStaying").orElse(0) != 0);
+        setSitting(input.getInt("MarinSitting").orElse(0) != 0);
         followTargetId = input.getString("MarinFollowTarget").orElse("");
         int savedOutfit = input.getInt("MarinOutfit").orElse(0);
         MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
-        outfit = outfits[Math.max(0, Math.min(outfits.length - 1, savedOutfit))];
+        setOutfit(outfits[Math.max(0, Math.min(outfits.length - 1, savedOutfit))]);
         String savedMood = input.getString("MarinMood").orElse("CALM");
         try {
             companionData.setMood(MarinCompanionData.Mood.valueOf(savedMood));
