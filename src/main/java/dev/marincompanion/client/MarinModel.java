@@ -21,6 +21,15 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     private final ModelPart leftArm;
     private final ModelPart rightLeg;
     private final ModelPart leftLeg;
+    private final ModelPart fringe;
+    private final ModelPart sideHairLeft;
+    private final ModelPart sideHairRight;
+    private final ModelPart rearHairLeft;
+    private final ModelPart rearHairRight;
+    private final ModelPart schoolDetails;
+    private final ModelPart casualDetails;
+    private final ModelPart summerDetails;
+    private final ModelPart cosplayDetails;
 
     public MarinModel(ModelPart root) {
         super(root);
@@ -30,6 +39,15 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         this.leftArm = root.getChild("left_arm");
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
+        this.fringe = head.getChild("fringe");
+        this.sideHairLeft = head.getChild("side_hair_left");
+        this.sideHairRight = head.getChild("side_hair_right");
+        this.rearHairLeft = head.getChild("rear_hair_left");
+        this.rearHairRight = head.getChild("rear_hair_right");
+        this.schoolDetails = root.getChild("school_details");
+        this.casualDetails = root.getChild("casual_details");
+        this.summerDetails = root.getChild("summer_details");
+        this.cosplayDetails = root.getChild("cosplay_details");
     }
 
     public static LayerDefinition createLayer() {
@@ -52,6 +70,35 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(32, 0)
                         .addBox(-4.35F, -1.0F, 2.0F, 8.7F, 13.0F, 2.0F)
                         .addBox(-3.8F, 8.0F, 1.7F, 7.6F, 4.0F, 2.4F),
+                PartPose.ZERO);
+
+        // Layered fringe: several overlapping locks create a more recognizable anime hairstyle.
+        head.addOrReplaceChild("fringe",
+                CubeListBuilder.create().texOffs(0, 0)
+                        .addBox(-3.8F, -7.8F, -4.45F, 2.2F, 4.8F, 1.1F)
+                        .addBox(-1.9F, -8.0F, -4.55F, 2.2F, 5.3F, 1.15F)
+                        .addBox(0.0F, -7.7F, -4.5F, 2.2F, 4.8F, 1.1F)
+                        .addBox(1.8F, -7.5F, -4.4F, 2.0F, 4.5F, 1.0F),
+                PartPose.ZERO);
+
+        // Side and rear locks add volume instead of leaving the head as a single cube.
+        head.addOrReplaceChild("side_hair_left",
+                CubeListBuilder.create().texOffs(32, 0)
+                        .addBox(-4.9F, -2.0F, -2.0F, 1.8F, 9.0F, 3.8F)
+                        .addBox(-4.6F, 5.5F, -1.8F, 1.5F, 3.8F, 2.8F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("side_hair_right",
+                CubeListBuilder.create().texOffs(32, 0)
+                        .addBox(3.1F, -2.0F, -2.0F, 1.8F, 9.0F, 3.8F)
+                        .addBox(3.1F, 5.5F, -1.8F, 1.5F, 3.8F, 2.8F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("rear_hair_left",
+                CubeListBuilder.create().texOffs(32, 16)
+                        .addBox(-4.1F, 5.0F, 2.5F, 3.8F, 8.0F, 1.8F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("rear_hair_right",
+                CubeListBuilder.create().texOffs(32, 16)
+                        .addBox(0.3F, 5.0F, 2.5F, 3.8F, 8.0F, 1.8F),
                 PartPose.ZERO);
 
         // Face-framing locks on both sides, extending below the jaw.
@@ -80,6 +127,28 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(0, 32)
                         .addBox(-4.4F, 8.5F, -2.4F, 8.8F, 4.5F, 4.8F,
                                 new CubeDeformation(0.15F)),
+                PartPose.ZERO);
+
+        // Outfit-specific geometry is switched by setupAnim, not just scaled.
+        root.addOrReplaceChild("school_details",
+                CubeListBuilder.create().texOffs(0, 32)
+                        .addBox(-4.25F, 0.0F, -2.35F, 8.5F, 7.0F, 0.5F)
+                        .addBox(-1.0F, 0.0F, -2.65F, 2.0F, 4.0F, 0.35F),
+                PartPose.ZERO);
+        root.addOrReplaceChild("casual_details",
+                CubeListBuilder.create().texOffs(16, 32)
+                        .addBox(-4.3F, 0.0F, -2.3F, 8.6F, 8.0F, 0.6F,
+                                new CubeDeformation(0.12F)),
+                PartPose.ZERO);
+        root.addOrReplaceChild("summer_details",
+                CubeListBuilder.create().texOffs(16, 32)
+                        .addBox(-3.8F, 1.0F, -2.25F, 7.6F, 5.0F, 0.5F),
+                PartPose.ZERO);
+        root.addOrReplaceChild("cosplay_details",
+                CubeListBuilder.create().texOffs(0, 32)
+                        .addBox(-5.0F, -0.2F, -2.5F, 10.0F, 3.0F, 0.8F)
+                        .addBox(-5.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F)
+                        .addBox(4.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("right_arm",
@@ -122,6 +191,10 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         super.setupAnim(state);
 
         // Outfit choices have visible model differences even when using one skin atlas.
+        schoolDetails.visible = state.outfit == dev.marincompanion.MarinAppearance.Outfit.SCHOOL_UNIFORM;
+        casualDetails.visible = state.outfit == dev.marincompanion.MarinAppearance.Outfit.CASUAL;
+        summerDetails.visible = state.outfit == dev.marincompanion.MarinAppearance.Outfit.SUMMER;
+        cosplayDetails.visible = state.outfit == dev.marincompanion.MarinAppearance.Outfit.COSPLAY;
         switch (state.outfit) {
             case SCHOOL_UNIFORM -> { skirt.xScale = 1.0F; skirt.yScale = 1.0F; }
             case CASUAL -> { skirt.xScale = 0.92F; skirt.yScale = 0.82F; }
@@ -142,5 +215,11 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         leftLeg.xRot = (float) Math.cos(swing + Math.PI) * 1.4F * amount;
         rightArm.zRot = 0.0F;
         leftArm.zRot = 0.0F;
+        float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
+        sideHairLeft.zRot = hairSway;
+        sideHairRight.zRot = -hairSway;
+        rearHairLeft.zRot = hairSway * 0.7F;
+        rearHairRight.zRot = -hairSway * 0.7F;
+        fringe.xRot = head.xRot * 0.08F;
     }
 }
