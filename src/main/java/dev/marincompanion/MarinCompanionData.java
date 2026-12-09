@@ -4,6 +4,7 @@ import java.util.Locale;
 
 public final class MarinCompanionData {
     public enum Mood { HAPPY, CALM, SHY, UPSET }
+    public enum Activity { EXPLORE, COSPLAY, RELAX }
     public enum Gift {
         COSMETICS, SWEETS, FLOWERS, FABRIC, DIAMOND, AMETHYST, GOLD,
         BOOKS, MUSIC, FOOD, STONE, ROTTEN_FLESH, OTHER
@@ -14,12 +15,14 @@ public final class MarinCompanionData {
     private int friendship;
     private int talks;
     private int giftsReceived;
+    private int activitiesCompleted;
     private Mood mood = Mood.CALM;
 
     public int getFriendship() { return friendship; }
     public Mood getMood() { return mood; }
     public int getTalks() { return talks; }
     public int getGiftsReceived() { return giftsReceived; }
+    public int getActivitiesCompleted() { return activitiesCompleted; }
 
     public String getFriendshipStage() {
         if (friendship >= 400) return "Girlfriend";
@@ -80,6 +83,36 @@ public final class MarinCompanionData {
         return new InteractionResult(change, line, mood);
     }
 
+    public InteractionResult doActivity(Activity activity) {
+        activitiesCompleted++;
+        int change;
+        String line;
+        switch (activity) {
+            case EXPLORE -> {
+                change = 5;
+                mood = Mood.HAPPY;
+                line = "That was a fun little adventure! I wonder what we'll discover next.";
+            }
+            case COSPLAY -> {
+                change = 7;
+                mood = Mood.HAPPY;
+                line = "I love brainstorming cosplay ideas with you. Let's make something amazing!";
+            }
+            case RELAX -> {
+                change = 3;
+                mood = Mood.CALM;
+                line = "A quiet break was nice. It's good to slow down sometimes.";
+            }
+            default -> {
+                change = 0;
+                mood = Mood.CALM;
+                line = "That was nice!";
+            }
+        }
+        friendship = clamp(friendship + change);
+        return new InteractionResult(change, line, mood);
+    }
+
     public InteractionResult talk() {
         talks++;
         addFriendship(1);
@@ -98,6 +131,7 @@ public final class MarinCompanionData {
     public void setFriendship(int value) { friendship = clamp(value); }
     public void setTalks(int value) { talks = Math.max(0, value); }
     public void setGiftsReceived(int value) { giftsReceived = Math.max(0, value); }
+    public void setActivitiesCompleted(int value) { activitiesCompleted = Math.max(0, value); }
     public void setMood(Mood value) { mood = value == null ? Mood.CALM : value; }
     private static int clamp(int value) { return Math.max(0, Math.min(MAX_FRIENDSHIP, value)); }
 
