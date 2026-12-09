@@ -25,7 +25,7 @@ public final class MarinCompanionData {
     public int getActivitiesCompleted() { return activitiesCompleted; }
 
     public String getFriendshipStage() {
-        if (friendship >= 400) return "Girlfriend";
+        if (friendship >= 400) return "Closest Friend";
         if (friendship >= 300) return "Best Friend";
         if (friendship >= 200) return "Close Friend";
         if (friendship >= 100) return "Friend";
