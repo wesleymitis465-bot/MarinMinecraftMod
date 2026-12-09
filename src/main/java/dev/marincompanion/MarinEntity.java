@@ -84,7 +84,7 @@ public final class MarinEntity extends PathfinderMob {
             return InteractionResult.SUCCESS;
         }
         if (itemId.endsWith(":book") || itemId.endsWith(":written_book")) {
-            showCompanionMenu(player);
+            openCompanionMenu(player);
             return InteractionResult.SUCCESS;
         }
 
@@ -117,7 +117,7 @@ public final class MarinEntity extends PathfinderMob {
         return InteractionResult.SUCCESS;
     }
 
-    private void showCompanionMenu(Player player) {
+    public void openCompanionMenu(Player player) {
         player.sendSystemMessage(Component.literal("━━━━━━━━ MARIN · COMPANION MENU ━━━━━━━━")
                 .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
         player.sendSystemMessage(Component.literal("Choose an action:"));
