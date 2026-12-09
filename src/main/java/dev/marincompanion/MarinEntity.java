@@ -286,13 +286,23 @@ public final class MarinEntity extends PathfinderMob {
         }
         // If the remembered player is unavailable, use the nearest player as a safe fallback.
         if (target == null) target = this.level().getNearestPlayer(this, 32.0);
-        if (target != null && this.distanceToSqr(target) > 16.0 && ++followRefresh >= 8) {
-            this.getNavigation().moveTo(target, 1.2);
-            followRefresh = 0;
-        }
-        if (target != null && this.distanceToSqr(target) > 400.0) {
-            this.teleportTo(target.getX() + 1.0, target.getY(), target.getZ() + 1.0);
+        if (target == null) {
             this.getNavigation().stop();
+            followRefresh = 0;
+            return;
+        }
+
+        double distance = this.distanceToSqr(target);
+        // Stop cleanly when close; otherwise refresh the path periodically.
+        if (distance <= 9.0) {
+            this.getNavigation().stop();
+            followRefresh = 0;
+            return;
+        }
+        if (++followRefresh >= 8) {
+            // Move a little faster when catching up, without abruptly teleporting beside the player.
+            this.getNavigation().moveTo(target, distance > 100.0 ? 1.35 : 1.15);
+            followRefresh = 0;
         }
     }
 
