@@ -104,10 +104,10 @@ public final class MarinCompanionData {
     public static Gift giftFromItemId(String itemId) {
         String id = itemId.toLowerCase(Locale.ROOT);
         if (id.contains("rotten_flesh")) return Gift.ROTTEN_FLESH;
-        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries") || id.contains("honey")
-                || id.contains("bread") || id.contains("apple") || id.contains("cooked")
+        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries") || id.contains("honey")) return Gift.SWEETS;
+        if (id.contains("bread") || id.contains("apple") || id.contains("cooked")
                 || id.contains("beef") || id.contains("chicken") || id.contains("porkchop")
-                || id.contains("carrot") || id.contains("potato") || id.contains("melon")) return Gift.SWEETS;
+                || id.contains("carrot") || id.contains("potato") || id.contains("melon")) return Gift.FOOD;
         if (id.contains("diamond")) return Gift.DIAMOND;
         if (id.contains("amethyst")) return Gift.AMETHYST;
         if (id.contains("gold")) return Gift.GOLD;
