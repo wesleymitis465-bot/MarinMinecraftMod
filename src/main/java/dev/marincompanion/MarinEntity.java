@@ -2,6 +2,7 @@ package dev.marincompanion;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.ClickEvent;
 import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;
@@ -137,7 +138,7 @@ public final class MarinEntity extends PathfinderMob {
                 .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
     }
 
-    private Component menuButton(String label, String command, ChatFormatting color) {
+    private MutableComponent menuButton(String label, String command, ChatFormatting color) {
         return Component.literal("[ " + label + " ]").withStyle(style ->
                 style.withColor(color).withBold(true).withClickEvent(new ClickEvent.RunCommand(command)));
     }
