@@ -88,7 +88,7 @@ public final class MarinEntity extends PathfinderMob {
         this.goalSelector.addGoal(2, new RandomStrollGoal(this, 0.9) {
             @Override
             public boolean canUse() {
-                return !staying && !sitting
+                return !isStaying() && !isMarinSitting()
                         && MarinEntity.this.level().getNearestPlayer(MarinEntity.this, 12.0) == null
                         && super.canUse();
             }
@@ -171,10 +171,10 @@ public final class MarinEntity extends PathfinderMob {
                 .append(Component.literal("  "))
                 .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
                 .append(Component.literal(" "))
-                .append(menuButton("Casual", "/marin outfit casual", outfit == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
-        player.sendSystemMessage(menuButton("Summer", "/marin outfit summer", outfit == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
+                .append(menuButton("Casual", "/marin outfit casual", getOutfit() == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
+        player.sendSystemMessage(menuButton("Summer", "/marin outfit summer", getOutfit() == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
                 .append(Component.literal(" "))
-                .append(menuButton("Cosplay", "/marin outfit cosplay", outfit == MarinAppearance.Outfit.COSPLAY ? ChatFormatting.GREEN : ChatFormatting.GRAY))
+                .append(menuButton("Cosplay", "/marin outfit cosplay", getOutfit() == MarinAppearance.Outfit.COSPLAY ? ChatFormatting.GREEN : ChatFormatting.GRAY))
                 .append(Component.literal("   "))
                 .append(menuButton("Status", "/marin status", ChatFormatting.AQUA)));
         player.sendSystemMessage(Component.literal("Current outfit: "
@@ -197,18 +197,18 @@ public final class MarinEntity extends PathfinderMob {
                 player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()));
             }
             case "follow" -> {
-                staying = !staying;
-                sitting = false;
+                setStaying(!isStaying());
+                setSitting(false);
                 this.getNavigation().stop();
-                player.sendSystemMessage(Component.literal(staying
+                player.sendSystemMessage(Component.literal(isStaying()
                         ? "Marin: I'll wait here until you ask me to follow."
                         : "Marin: Okay! I'll come with you."));
             }
             case "sit" -> {
-                sitting = !sitting;
-                staying = sitting;
+                setSitting(!isMarinSitting());
+                setStaying(isMarinSitting());
                 this.getNavigation().stop();
-                player.sendSystemMessage(Component.literal(sitting
+                player.sendSystemMessage(Component.literal(isMarinSitting()
                         ? "Marin: This spot looks nice. I'll sit for a bit."
                         : "Marin: Ready! Let's go."));
             }
@@ -216,7 +216,7 @@ public final class MarinEntity extends PathfinderMob {
                 MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
                 setOutfit(outfits[(getOutfit().ordinal() + 1) % outfits.length]);
                 player.sendSystemMessage(Component.literal("Marin's outfit is now "
-                        + outfit.name().replace('_', ' ').toLowerCase() + "."));
+                        + getOutfit().name().replace('_', ' ').toLowerCase() + "."));
             }
             case "outfit_school" -> setOutfit(player, MarinAppearance.Outfit.SCHOOL_UNIFORM);
             case "outfit_casual" -> setOutfit(player, MarinAppearance.Outfit.CASUAL);
@@ -228,13 +228,13 @@ public final class MarinEntity extends PathfinderMob {
             case "status" -> {
                 player.sendSystemMessage(Component.literal("MARIN'S STATUS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
                 player.sendSystemMessage(Component.literal("Mood: " + companionData.getMood().name().toLowerCase()
-                        + "  |  " + (sitting ? "Sitting" : staying ? "Staying" : "Following")));
+                        + "  |  " + (isMarinSitting() ? "Sitting" : isStaying() ? "Staying" : "Following")));
                 player.sendSystemMessage(Component.literal("Friendship: " + companionData.getFriendshipStage()
                         + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
                 player.sendSystemMessage(Component.literal("Conversations: " + companionData.getTalks()
                         + "  |  Gifts received: " + companionData.getGiftsReceived()));
                 player.sendSystemMessage(Component.literal("Activities completed: " + companionData.getActivitiesCompleted()));
-                player.sendSystemMessage(Component.literal("Outfit: " + outfit.name().replace('_', ' ').toLowerCase()));
+                player.sendSystemMessage(Component.literal("Outfit: " + getOutfit().name().replace('_', ' ').toLowerCase()));
             }
             case "friendship" -> {
                 int points = companionData.getFriendship();
