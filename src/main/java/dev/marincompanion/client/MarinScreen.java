@@ -65,19 +65,6 @@ public final class MarinScreen extends Screen {
     }
 
     @Override
-    public void render(net.minecraft.client.gui.GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        this.renderBackground(graphics, mouseX, mouseY, partialTick);
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = Math.max(12, (this.height - 224) / 2);
-        graphics.fill(left, top, left + PANEL_WIDTH, top + 256, 0xE8201828);
-        graphics.fill(left + 1, top + 1, left + PANEL_WIDTH - 1, top + 2, 0xFFFFA6D7);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 12, 0xFFFFC8E8);
-        graphics.drawCenteredString(this.font, "Choose an action for the nearby Marin", this.width / 2,
-                top + 25, 0xFFE8DCE8);
-        super.render(graphics, mouseX, mouseY, partialTick);
-    }
-
-    @Override
     public boolean isPauseScreen() {
         return false;
     }
