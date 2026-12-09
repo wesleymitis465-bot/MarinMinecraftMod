@@ -29,7 +29,13 @@ public final class MarinCommands {
                 .then(Commands.literal("talk").executes(context -> run(context.getSource(), "talk")))
                 .then(Commands.literal("follow").executes(context -> run(context.getSource(), "follow")))
                 .then(Commands.literal("sit").executes(context -> run(context.getSource(), "sit")))
-                .then(Commands.literal("outfit").executes(context -> run(context.getSource(), "outfit")))
+                .then(Commands.literal("outfit")
+                        .executes(context -> run(context.getSource(), "outfit"))
+                        .then(Commands.literal("school").executes(context -> run(context.getSource(), "outfit_school")))
+                        .then(Commands.literal("casual").executes(context -> run(context.getSource(), "outfit_casual")))
+                        .then(Commands.literal("summer").executes(context -> run(context.getSource(), "outfit_summer")))
+                        .then(Commands.literal("cosplay").executes(context -> run(context.getSource(), "outfit_cosplay"))))
+                .then(Commands.literal("status").executes(context -> run(context.getSource(), "status")))
                 .then(Commands.literal("friendship").executes(context -> run(context.getSource(), "friendship")))
                 .then(Commands.literal("gifts").executes(context -> run(context.getSource(), "gifts"))));
     }
