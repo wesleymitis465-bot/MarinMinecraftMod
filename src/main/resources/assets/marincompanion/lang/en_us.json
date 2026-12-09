@@ -1,4 +1,6 @@
 {
   "entity.marincompanion.marin": "Marin",
-  "item.marincompanion.marin_spawn_egg": "Marin Spawn Egg"
+  "item.marincompanion.marin_spawn_egg": "Marin Spawn Egg",
+  "key.category.marincompanion.controls": "Marin Companion",
+  "key.marincompanion.open_menu": "Open Marin Companion Menu"
 }
