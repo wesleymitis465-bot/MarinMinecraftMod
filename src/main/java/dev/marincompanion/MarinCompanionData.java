@@ -117,13 +117,53 @@ public final class MarinCompanionData {
         talks++;
         addFriendship(1);
         mood = friendship >= 100 ? Mood.HAPPY : friendship >= 30 ? Mood.CALM : Mood.SHY;
-        String line;
-        if (friendship >= 400) line = "Hey! I was hoping we'd hang out today. Got any new cosplay ideas?";
-        else if (friendship >= 300) line = "You always make adventures more fun. What should we do next?";
-        else if (friendship >= 200) line = "I'm really glad we're friends. Want to explore together?";
-        else if (friendship >= 100) line = "Hey! It's always fun hanging out and talking about creative stuff.";
-        else if (friendship >= 30) line = "Hi again! Have you found anything interesting around here?";
-        else line = "Oh, hey! I'm Marin. Nice to meet you!";
+
+        // Rotate through short, stage-appropriate lines so conversations feel less repetitive.
+        String[] lines;
+        if (friendship >= 400) {
+            lines = new String[] {
+                    "Hey! I was hoping we'd hang out today. Got any new cosplay ideas?",
+                    "I found some inspiration for a new outfit. Want to hear about it?",
+                    "It's nice having someone to share creative ideas with.",
+                    "What should we explore today? I'm up for an adventure!"
+            };
+        } else if (friendship >= 300) {
+            lines = new String[] {
+                    "You always make adventures more fun. What should we do next?",
+                    "I was just thinking about our last adventure. That was great!",
+                    "Have you discovered anything interesting lately?",
+                    "We should plan another creative project sometime."
+            };
+        } else if (friendship >= 200) {
+            lines = new String[] {
+                    "I'm really glad we're friends. Want to explore together?",
+                    "Hey! It's good to see you again. How's your day going?",
+                    "I have a few new cosplay ideas I'd love to try.",
+                    "This place is pretty cool. We should look around."
+            };
+        } else if (friendship >= 100) {
+            lines = new String[] {
+                    "Hey! It's always fun hanging out and talking about creative stuff.",
+                    "Have you found any cool materials for a project?",
+                    "I could spend hours coming up with new outfit ideas.",
+                    "Want to take a look around? Maybe we'll find something useful."
+            };
+        } else if (friendship >= 30) {
+            lines = new String[] {
+                    "Hi again! Have you found anything interesting around here?",
+                    "Hey! I'm starting to recognize you. What's new?",
+                    "Do you like exploring, or are you more into building?",
+                    "I've been thinking about trying a new cosplay design."
+            };
+        } else {
+            lines = new String[] {
+                    "Oh, hey! I'm Marin. Nice to meet you!",
+                    "Hi! Are you working on something around here?",
+                    "I'm Marin. I love fashion and coming up with creative ideas.",
+                    "Hey there! It's nice meeting someone new."
+            };
+        }
+        String line = lines[(talks - 1) % lines.length];
         return new InteractionResult(1, line, mood);
     }
 
