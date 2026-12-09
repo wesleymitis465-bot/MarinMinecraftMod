@@ -1,0 +1,57 @@
+package dev.marincompanion;
+
+import com.mojang.brigadier.CommandDispatcher;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
+
+import java.util.Comparator;
+
+public final class MarinCommands {
+    private MarinCommands() {}
+
+    public static void register() {
+        CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) ->
+                registerCommands(dispatcher));
+    }
+
+    private static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher) {
+        dispatcher.register(Commands.literal("marin")
+                .then(Commands.literal("menu").executes(context -> {
+                    Player player = context.getSource().getPlayerOrException();
+                    MarinEntity marin = findNearby(player);
+                    if (marin == null) return missingMarin(player);
+                    marin.openCompanionMenu(player);
+                    return 1;
+                }))
+                .then(Commands.literal("talk").executes(context -> run(context.getSource(), "talk")))
+                .then(Commands.literal("follow").executes(context -> run(context.getSource(), "follow")))
+                .then(Commands.literal("sit").executes(context -> run(context.getSource(), "sit")))
+                .then(Commands.literal("outfit").executes(context -> run(context.getSource(), "outfit")))
+                .then(Commands.literal("friendship").executes(context -> run(context.getSource(), "friendship")))
+                .then(Commands.literal("gifts").executes(context -> run(context.getSource(), "gifts"))));
+    }
+
+    private static int run(CommandSourceStack source, String action) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        Player player = source.getPlayerOrException();
+        MarinEntity marin = findNearby(player);
+        if (marin == null) return missingMarin(player);
+        marin.runMenuAction(player, action);
+        return 1;
+    }
+
+    private static MarinEntity findNearby(Player player) {
+        return player.level().getEntitiesOfClass(MarinEntity.class, player.getBoundingBox().inflate(8.0),
+                        MarinEntity::isAlive)
+                .stream()
+                .min(Comparator.comparingDouble(player::distanceToSqr))
+                .orElse(null);
+    }
+
+    private static int missingMarin(Player player) {
+        player.sendSystemMessage(Component.literal("No Marin is nearby. Move within 8 blocks of her first."));
+        return 0;
+    }
+}
