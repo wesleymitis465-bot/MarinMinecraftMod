@@ -28,8 +28,8 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 
 - The companion menu is a clickable chat menu. The experimental full-screen menu is not currently connected because the target Minecraft 26.2 client API differs from the earlier screen implementation.
 - Outfit options currently change the model's outfit state and visible geometry; they do not yet have four separate fully textured clothing skins.
-- Follow behavior currently follows the nearest player rather than a saved owner.
-- The model and interactions still need in-game visual and multiplayer testing.
+- Follow behavior remembers the UUID of the most recent player who interacts with Marin and prioritizes that player; if they are unavailable, it falls back to the nearest player.
+- The model now has subtle idle breathing/cloth movement and a seated pose; the model and interactions still need in-game visual and multiplayer testing.
 
 ## Development
 
