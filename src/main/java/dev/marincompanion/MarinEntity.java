@@ -27,6 +27,7 @@ public final class MarinEntity extends PathfinderMob {
     private boolean staying;
     private boolean sitting;
     private int followRefresh;
+    private String followTargetId = "";
     private MarinAppearance.Outfit outfit = MarinAppearance.DEFAULT_OUTFIT;
 
     public MarinEntity(EntityType<? extends MarinEntity> entityType, Level level) {
@@ -66,6 +67,7 @@ public final class MarinEntity extends PathfinderMob {
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
 
+        followTargetId = player.getStringUUID();
         ItemStack held = player.getItemInHand(hand);
         String itemId = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
 
@@ -138,6 +140,7 @@ public final class MarinEntity extends PathfinderMob {
     }
 
     public void runMenuAction(Player player, String action) {
+        followTargetId = player.getStringUUID();
         switch (action) {
             case "talk" -> {
                 MarinCompanionData.InteractionResult result = companionData.talk();
@@ -187,13 +190,21 @@ public final class MarinEntity extends PathfinderMob {
             return;
         }
 
-        Player nearest = this.level().getNearestPlayer(this, 32.0);
-        if (nearest != null && this.distanceToSqr(nearest) > 16.0 && ++followRefresh >= 8) {
-            this.getNavigation().moveTo(nearest, 1.2);
+        Player target = null;
+        if (!followTargetId.isEmpty()) {
+            target = this.level().players().stream()
+                    .filter(Player::isAlive)
+                    .filter(player -> player.getStringUUID().equals(followTargetId))
+                    .findFirst().orElse(null);
+        }
+        // If the remembered player is unavailable, use the nearest player as a safe fallback.
+        if (target == null) target = this.level().getNearestPlayer(this, 32.0);
+        if (target != null && this.distanceToSqr(target) > 16.0 && ++followRefresh >= 8) {
+            this.getNavigation().moveTo(target, 1.2);
             followRefresh = 0;
         }
-        if (nearest != null && this.distanceToSqr(nearest) > 400.0) {
-            this.teleportTo(nearest.getX() + 1.0, nearest.getY(), nearest.getZ() + 1.0);
+        if (target != null && this.distanceToSqr(target) > 400.0) {
+            this.teleportTo(target.getX() + 1.0, target.getY(), target.getZ() + 1.0);
             this.getNavigation().stop();
         }
     }
@@ -207,6 +218,7 @@ public final class MarinEntity extends PathfinderMob {
         output.putInt("MarinStaying", staying ? 1 : 0);
         output.putInt("MarinSitting", sitting ? 1 : 0);
         output.putInt("MarinOutfit", outfit.ordinal());
+        output.putString("MarinFollowTarget", followTargetId);
         output.putString("MarinMood", companionData.getMood().name());
     }
 
@@ -218,6 +230,7 @@ public final class MarinEntity extends PathfinderMob {
         companionData.setGiftsReceived(input.getInt("MarinGiftsReceived").orElse(0));
         staying = input.getInt("MarinStaying").orElse(0) != 0;
         sitting = input.getInt("MarinSitting").orElse(0) != 0;
+        followTargetId = input.getString("MarinFollowTarget").orElse("");
         int savedOutfit = input.getInt("MarinOutfit").orElse(0);
         MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
         outfit = outfits[Math.max(0, Math.min(outfits.length - 1, savedOutfit))];
