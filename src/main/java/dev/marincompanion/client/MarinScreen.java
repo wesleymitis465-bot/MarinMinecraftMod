@@ -1,7 +1,6 @@
 package dev.marincompanion.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -41,21 +40,6 @@ public final class MarinScreen extends Screen {
         if (Minecraft.getInstance().getConnection() != null) {
             Minecraft.getInstance().getConnection().sendCommand("marin " + action);
         }
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xA0101420);
-        int panelWidth = 230;
-        int panelHeight = 150;
-        int left = (this.width - panelWidth) / 2;
-        int top = (this.height - panelHeight) / 2;
-        graphics.fill(left - 1, top - 1, left + panelWidth + 1, top + panelHeight + 1, 0xFFE8A9C8);
-        graphics.fill(left, top, left + panelWidth, top + panelHeight, 0xFF252333);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, top + 10, 0xFFFFD8E8);
-        graphics.drawCenteredString(this.font, Component.literal("Choose what Marin should do"),
-                this.width / 2, top + 24, 0xFFD8D3E8);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
