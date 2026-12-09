@@ -13,6 +13,7 @@ public final class MarinCompanion implements ModInitializer {
     public void onInitialize() {
         MarinEntityTypes.initialize();
         MarinItems.initialize();
+        MarinCommands.register();
         LOGGER.info("Marin Companion registered. Use /summon marincompanion:marin.");
     }
 
