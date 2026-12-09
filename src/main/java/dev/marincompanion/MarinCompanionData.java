@@ -12,12 +12,14 @@ public final class MarinCompanionData {
 
     public static final int MAX_FRIENDSHIP = 500;
     private int friendship;
-    private Mood mood = Mood.CALM;
     private int talks;
+    private int giftsReceived;
+    private Mood mood = Mood.CALM;
 
     public int getFriendship() { return friendship; }
     public Mood getMood() { return mood; }
     public int getTalks() { return talks; }
+    public int getGiftsReceived() { return giftsReceived; }
 
     public String getFriendshipStage() {
         if (friendship >= 400) return "Girlfriend";
@@ -36,7 +38,6 @@ public final class MarinCompanionData {
         return (friendship - floor) * 100 / (ceiling - floor);
     }
 
-    /** Returns a short preference hint suitable for the companion menu. */
     public static String preferenceFor(Gift gift) {
         return switch (gift) {
             case COSMETICS -> "Loves cosmetics and cute accessories";
@@ -55,6 +56,7 @@ public final class MarinCompanionData {
     }
 
     public InteractionResult giveGift(Gift gift) {
+        giftsReceived++;
         int change;
         String line;
         Mood nextMood;
@@ -95,25 +97,27 @@ public final class MarinCompanionData {
     public void addFriendship(int amount) { friendship = clamp(friendship + amount); }
     public void setFriendship(int value) { friendship = clamp(value); }
     public void setTalks(int value) { talks = Math.max(0, value); }
+    public void setGiftsReceived(int value) { giftsReceived = Math.max(0, value); }
     public void setMood(Mood value) { mood = value == null ? Mood.CALM : value; }
     private static int clamp(int value) { return Math.max(0, Math.min(MAX_FRIENDSHIP, value)); }
 
     public static Gift giftFromItemId(String itemId) {
         String id = itemId.toLowerCase(Locale.ROOT);
+        if (id.contains("rotten_flesh")) return Gift.ROTTEN_FLESH;
+        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries") || id.contains("honey")
+                || id.contains("bread") || id.contains("apple") || id.contains("cooked")
+                || id.contains("beef") || id.contains("chicken") || id.contains("porkchop")
+                || id.contains("carrot") || id.contains("potato") || id.contains("melon")) return Gift.SWEETS;
         if (id.contains("diamond")) return Gift.DIAMOND;
         if (id.contains("amethyst")) return Gift.AMETHYST;
-        if (id.contains("gold") || id.contains("gold_ingot")) return Gift.GOLD;
+        if (id.contains("gold")) return Gift.GOLD;
         if (id.contains("dye") || id.contains("armor_trim") || id.contains("leather") || id.contains("rabbit_hide")) return Gift.COSMETICS;
-        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries") || id.contains("honey")) return Gift.SWEETS;
         if (id.contains("flower") || id.contains("tulip") || id.contains("rose") || id.contains("dandelion") || id.contains("orchid")) return Gift.FLOWERS;
         if (id.contains("wool") || id.contains("string") || id.contains("silk")) return Gift.FABRIC;
         if (id.contains("book") || id.contains("paper") || id.contains("writable")) return Gift.BOOKS;
         if (id.contains("music_disc") || id.contains("note_block") || id.contains("jukebox")) return Gift.MUSIC;
         if (id.contains("stone") || id.contains("cobblestone") || id.contains("deepslate")) return Gift.STONE;
-        if (id.contains("rotten_flesh")) return Gift.ROTTEN_FLESH;
-        if (id.contains("food") || id.contains("bread") || id.contains("apple") || id.contains("cooked")
-                || id.contains("beef") || id.contains("chicken") || id.contains("porkchop")
-                || id.contains("carrot") || id.contains("potato") || id.contains("melon")) return Gift.FOOD;
+        if (id.contains("food")) return Gift.FOOD;
         return Gift.OTHER;
     }
 }
