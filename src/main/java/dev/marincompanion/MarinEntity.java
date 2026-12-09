@@ -86,7 +86,7 @@ public final class MarinEntity extends PathfinderMob {
         if (itemId.contains("dye") || itemId.contains("armor_trim")) {
             MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
             outfit = outfits[(outfit.ordinal() + 1) % outfits.length];
-            held.shrink(1);
+            if (!player.getAbilities().instabuild) held.shrink(1);
             player.sendSystemMessage(Component.literal("Marin: Outfit selection changed to "
                     + outfit.name().replace('_', ' ').toLowerCase() + "."));
             return InteractionResult.SUCCESS;
@@ -95,7 +95,7 @@ public final class MarinEntity extends PathfinderMob {
         if (!held.isEmpty()) {
             MarinCompanionData.Gift gift = MarinCompanionData.giftFromItemId(itemId);
             MarinCompanionData.InteractionResult result = companionData.giveGift(gift);
-            held.shrink(1);
+            if (!player.getAbilities().instabuild) held.shrink(1);
             player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()
                     + " (" + (result.friendshipChange() >= 0 ? "+" : "")
                     + result.friendshipChange() + " friendship)"));
