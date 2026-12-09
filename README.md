@@ -20,13 +20,14 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Clock: toggle follow/stay
 - Stick: toggle sit/stand
 - Any other item: give it as a gift
+- Press **M** to open the full-screen companion controls (the key can be changed in Minecraft's Controls settings)
 - Companion menu: change outfits, view friendship, and see gift preferences
 - Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, `/marin gifts`, `/marin status`, `/marin activity explore|cosplay|relax`, and `/marin name <name>`
 - Summon command: `/summon marincompanion:marin`
 
 ## Current limitations
 
-- The companion menu is a clickable chat menu. The experimental full-screen menu is not currently connected because the target Minecraft 26.2 client API differs from the earlier screen implementation.
+- The full-screen menu is connected to the M key and sends server commands for its controls; its visual layout and all interactions still need in-game testing.
 - Outfit options currently change the model's outfit state and visible geometry; they do not yet have four separate fully textured clothing skins.
 - Follow behavior remembers the UUID of the most recent player who interacts with Marin and prioritizes that player; if they are unavailable, it falls back to the nearest player.
 - The model now has subtle idle breathing/cloth movement and a seated pose; the model and interactions still need in-game visual and multiplayer testing.
