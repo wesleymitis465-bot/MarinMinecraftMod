@@ -206,12 +206,16 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
 
         // Subtle idle breathing and cloth movement keep Marin from looking frozen.
         float idle = (float) Math.sin(state.ageInTicks * 0.09F);
+        float walkSway = (float) Math.sin(state.walkAnimationPos * 0.6662F) * state.walkAnimationSpeed;
         body.y = idle * 0.12F;
+        body.zRot = idle * 0.012F + walkSway * 0.035F;
         skirt.y = idle * 0.08F;
+        skirt.zRot = walkSway * 0.055F;
 
-        // Head follows the entity's look direction.
+        // Head follows the entity's look direction with a small natural idle tilt.
         head.yRot = state.yRot * ((float) Math.PI / 180.0F);
         head.xRot = state.xRot * ((float) Math.PI / 180.0F);
+        head.zRot = idle * 0.012F;
 
         // Alternating limb swing follows vanilla's living-entity animation data.
         float swing = state.walkAnimationPos * 0.6662F;
