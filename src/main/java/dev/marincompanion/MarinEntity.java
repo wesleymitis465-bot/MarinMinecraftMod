@@ -2,6 +2,8 @@ package dev.marincompanion;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ClickEvent;
+import net.minecraft.ChatFormatting;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -116,14 +118,68 @@ public final class MarinEntity extends PathfinderMob {
     }
 
     private void showCompanionMenu(Player player) {
-        player.sendSystemMessage(Component.literal("===== MARIN · COMPANION MENU ====="));
-        player.sendSystemMessage(Component.literal("1. Talk — interact with an empty hand"));
-        player.sendSystemMessage(Component.literal("2. Follow / Stay — use a clock"));
-        player.sendSystemMessage(Component.literal("3. Sit / Stand — use a stick"));
-        player.sendSystemMessage(Component.literal("4. Friendship — empty-hand conversation shows your progress"));
-        player.sendSystemMessage(Component.literal("5. Give a gift — offer flowers, sweets, fabric, cosmetics, or gems"));
-        player.sendSystemMessage(Component.literal("6. Change outfit — use any dye or armor-trim material"));
-        player.sendSystemMessage(Component.literal("Current outfit: " + outfit.name().replace('_', ' ')));
+        player.sendSystemMessage(Component.literal("━━━━━━━━ MARIN · COMPANION MENU ━━━━━━━━")
+                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+        player.sendSystemMessage(Component.literal("Choose an action:"));
+        player.sendSystemMessage(menuButton("Talk", "/marin talk", ChatFormatting.GREEN)
+                .append(Component.literal("   "))
+                .append(menuButton(staying ? "Follow me" : "Stay here", "/marin follow", ChatFormatting.AQUA)));
+        player.sendSystemMessage(menuButton(sitting ? "Stand up" : "Sit down", "/marin sit", ChatFormatting.YELLOW)
+                .append(Component.literal("   "))
+                .append(menuButton("Change outfit", "/marin outfit", ChatFormatting.LIGHT_PURPLE)));
+        player.sendSystemMessage(menuButton("Friendship", "/marin friendship", ChatFormatting.GOLD)
+                .append(Component.literal("   "))
+                .append(menuButton("Gift preferences", "/marin gifts", ChatFormatting.BLUE)));
+        player.sendSystemMessage(Component.literal("Current outfit: "
+                + outfit.name().replace('_', ' ').toLowerCase().replace('_', ' '))
+                .withStyle(ChatFormatting.GRAY));
+        player.sendSystemMessage(Component.literal("Tip: click any green/colored option above.")
+                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
+    }
+
+    private Component menuButton(String label, String command, ChatFormatting color) {
+        return Component.literal("[ " + label + " ]").withStyle(style ->
+                style.withColor(color).withBold(true).withClickEvent(new ClickEvent.RunCommand(command)));
+    }
+
+    public void runMenuAction(Player player, String action) {
+        switch (action) {
+            case "talk" -> {
+                MarinCompanionData.InteractionResult result = companionData.talk();
+                player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()));
+            }
+            case "follow" -> {
+                staying = !staying;
+                sitting = false;
+                this.getNavigation().stop();
+                player.sendSystemMessage(Component.literal(staying
+                        ? "Marin: I'll wait here until you ask me to follow."
+                        : "Marin: Okay! I'll come with you."));
+            }
+            case "sit" -> {
+                sitting = !sitting;
+                staying = sitting;
+                this.getNavigation().stop();
+                player.sendSystemMessage(Component.literal(sitting
+                        ? "Marin: This spot looks nice. I'll sit for a bit."
+                        : "Marin: Ready! Let's go."));
+            }
+            case "outfit" -> {
+                MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
+                outfit = outfits[(outfit.ordinal() + 1) % outfits.length];
+                player.sendSystemMessage(Component.literal("Marin's outfit is now "
+                        + outfit.name().replace('_', ' ').toLowerCase() + "."));
+            }
+            case "friendship" -> player.sendSystemMessage(Component.literal("Friendship: "
+                    + companionData.getFriendshipStage() + " ("
+                    + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
+            case "gifts" -> {
+                player.sendSystemMessage(Component.literal("Marin's favorite gifts: cosmetics, fabric, "
+                        + "amethyst, sweets, flowers, books, and music."));
+                player.sendSystemMessage(Component.literal("Try offering one directly to her."));
+            }
+            default -> player.sendSystemMessage(Component.literal("Unknown Marin menu action."));
+        }
     }
 
     @Override
