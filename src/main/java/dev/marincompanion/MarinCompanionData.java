@@ -4,7 +4,10 @@ import java.util.Locale;
 
 public final class MarinCompanionData {
     public enum Mood { HAPPY, CALM, SHY, UPSET }
-    public enum Gift { COSMETICS, SWEETS, FLOWERS, FABRIC, DIAMOND, AMETHYST, GOLD, STONE, ROTTEN_FLESH, OTHER }
+    public enum Gift {
+        COSMETICS, SWEETS, FLOWERS, FABRIC, DIAMOND, AMETHYST, GOLD,
+        BOOKS, MUSIC, FOOD, STONE, ROTTEN_FLESH, OTHER
+    }
     public record InteractionResult(int friendshipChange, String dialogue, Mood mood) {}
 
     public static final int MAX_FRIENDSHIP = 500;
@@ -30,7 +33,25 @@ public final class MarinCompanionData {
                 friendship >= 200 ? 200 : friendship >= 100 ? 100 : friendship >= 30 ? 30 : 0;
         int ceiling = friendship >= 400 ? MAX_FRIENDSHIP : friendship >= 300 ? 400 :
                 friendship >= 200 ? 300 : friendship >= 100 ? 200 : friendship >= 30 ? 100 : 30;
-        return ceiling == floor ? 100 : (friendship - floor) * 100 / (ceiling - floor);
+        return (friendship - floor) * 100 / (ceiling - floor);
+    }
+
+    /** Returns a short preference hint suitable for the companion menu. */
+    public static String preferenceFor(Gift gift) {
+        return switch (gift) {
+            case COSMETICS -> "Loves cosmetics and cute accessories";
+            case FABRIC -> "Loves fabric and crafting supplies for cosplay";
+            case SWEETS -> "Really likes sweets and desserts";
+            case FLOWERS -> "Likes colorful flowers";
+            case AMETHYST -> "Loves purple gems and pretty colors";
+            case DIAMOND, GOLD -> "Appreciates rare and shiny materials";
+            case BOOKS -> "Likes fashion, art, and crafting books";
+            case MUSIC -> "Likes music and creative inspiration";
+            case FOOD -> "Enjoys good food";
+            case STONE -> "Not very interested in ordinary building blocks";
+            case ROTTEN_FLESH -> "Definitely does not want monster drops";
+            case OTHER -> "Enjoys thoughtful surprises";
+        };
     }
 
     public InteractionResult giveGift(Gift gift) {
@@ -41,13 +62,16 @@ public final class MarinCompanionData {
             case COSMETICS -> { change = 18; line = "Wait, you picked this out for me? I love it!"; nextMood = Mood.HAPPY; }
             case FABRIC -> { change = 16; line = "This fabric is perfect for a cosplay project!"; nextMood = Mood.HAPPY; }
             case DIAMOND -> { change = 14; line = "Whoa, a diamond? That's so generous!"; nextMood = Mood.HAPPY; }
-            case AMETHYST -> { change = 12; line = "The color is gorgeous. I could use this for inspiration!"; nextMood = Mood.HAPPY; }
-            case SWEETS -> { change = 10; line = "Something sweet! You know what I like."; nextMood = Mood.HAPPY; }
-            case FLOWERS -> { change = 9; line = "These are really pretty. Thanks for thinking of me!"; nextMood = Mood.HAPPY; }
-            case GOLD -> { change = 7; line = "Gold? Thanks! I can probably make something cool with this."; nextMood = Mood.HAPPY; }
+            case AMETHYST -> { change = 15; line = "Purple is one of my favorite colors! This is gorgeous."; nextMood = Mood.HAPPY; }
+            case SWEETS -> { change = 12; line = "Something sweet! You know exactly how to cheer me up."; nextMood = Mood.HAPPY; }
+            case FLOWERS -> { change = 11; line = "These are so pretty. I'm going to keep them somewhere special."; nextMood = Mood.HAPPY; }
+            case GOLD -> { change = 8; line = "Gold? I could make something really cool with this."; nextMood = Mood.HAPPY; }
+            case BOOKS -> { change = 13; line = "A book about art or fashion? I can't wait to look through it!"; nextMood = Mood.HAPPY; }
+            case MUSIC -> { change = 12; line = "You brought me music? This is going straight onto my playlist."; nextMood = Mood.HAPPY; }
+            case FOOD -> { change = 7; line = "Thanks! Exploring always makes me hungry."; nextMood = Mood.HAPPY; }
             case STONE -> { change = 1; line = "Is this for a build? I'm not sure what I'd do with it."; nextMood = Mood.CALM; }
             case ROTTEN_FLESH -> { change = -8; line = "Uh... maybe keep that one for the zombies."; nextMood = Mood.UPSET; }
-            default -> { change = 2; line = "Oh, thanks! That's thoughtful of you."; nextMood = Mood.CALM; }
+            default -> { change = 3; line = "Oh, thanks! It's really thoughtful of you."; nextMood = Mood.CALM; }
         }
         friendship = clamp(friendship + change);
         mood = nextMood;
@@ -56,7 +80,6 @@ public final class MarinCompanionData {
 
     public InteractionResult talk() {
         talks++;
-        // A successful conversation should award the +1 shown in the dialogue result.
         addFriendship(1);
         mood = friendship >= 100 ? Mood.HAPPY : friendship >= 30 ? Mood.CALM : Mood.SHY;
         String line;
@@ -80,12 +103,17 @@ public final class MarinCompanionData {
         if (id.contains("diamond")) return Gift.DIAMOND;
         if (id.contains("amethyst")) return Gift.AMETHYST;
         if (id.contains("gold") || id.contains("gold_ingot")) return Gift.GOLD;
-        if (id.contains("dye") || id.contains("armor_trim") || id.contains("leather")) return Gift.COSMETICS;
-        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries")) return Gift.SWEETS;
-        if (id.contains("flower") || id.contains("tulip") || id.contains("rose") || id.contains("dandelion")) return Gift.FLOWERS;
-        if (id.contains("wool") || id.contains("string")) return Gift.FABRIC;
-        if (id.contains("stone") || id.contains("cobblestone")) return Gift.STONE;
+        if (id.contains("dye") || id.contains("armor_trim") || id.contains("leather") || id.contains("rabbit_hide")) return Gift.COSMETICS;
+        if (id.contains("cookie") || id.contains("cake") || id.contains("sweet_berries") || id.contains("honey")) return Gift.SWEETS;
+        if (id.contains("flower") || id.contains("tulip") || id.contains("rose") || id.contains("dandelion") || id.contains("orchid")) return Gift.FLOWERS;
+        if (id.contains("wool") || id.contains("string") || id.contains("silk")) return Gift.FABRIC;
+        if (id.contains("book") || id.contains("paper") || id.contains("writable")) return Gift.BOOKS;
+        if (id.contains("music_disc") || id.contains("note_block") || id.contains("jukebox")) return Gift.MUSIC;
+        if (id.contains("stone") || id.contains("cobblestone") || id.contains("deepslate")) return Gift.STONE;
         if (id.contains("rotten_flesh")) return Gift.ROTTEN_FLESH;
+        if (id.contains("food") || id.contains("bread") || id.contains("apple") || id.contains("cooked")
+                || id.contains("beef") || id.contains("chicken") || id.contains("porkchop")
+                || id.contains("carrot") || id.contains("potato") || id.contains("melon")) return Gift.FOOD;
         return Gift.OTHER;
     }
 }
