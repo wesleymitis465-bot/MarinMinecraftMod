@@ -11,12 +11,23 @@ import net.minecraft.client.model.geom.builders.PartDefinition;
 
 /**
  * Custom companion silhouette using the supplied 64x64 skin atlas.
- * Long hair locks are separate model parts so the front framing strands and
- * back hair read as a hairstyle rather than a single square helmet.
+ * The separate hair locks keep the long hairstyle readable, while the
+ * articulated head and limbs provide the standard Minecraft walk animation.
  */
 public final class MarinModel extends EntityModel<MarinRenderState> {
+    private final ModelPart head;
+    private final ModelPart rightArm;
+    private final ModelPart leftArm;
+    private final ModelPart rightLeg;
+    private final ModelPart leftLeg;
+
     public MarinModel(ModelPart root) {
         super(root);
+        this.head = root.getChild("head");
+        this.rightArm = root.getChild("right_arm");
+        this.leftArm = root.getChild("left_arm");
+        this.rightLeg = root.getChild("right_leg");
+        this.leftLeg = root.getChild("left_leg");
     }
 
     public static LayerDefinition createLayer() {
@@ -34,14 +45,14 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                                 new CubeDeformation(0.0F)),
                 PartPose.ZERO);
 
-        // Long rear hair: two overlapping layers with a slight stepped silhouette.
+        // Long rear hair: two overlapping layers with a stepped silhouette.
         head.addOrReplaceChild("hair_back",
                 CubeListBuilder.create().texOffs(32, 0)
                         .addBox(-4.35F, -1.0F, 2.0F, 8.7F, 13.0F, 2.0F)
                         .addBox(-3.8F, 8.0F, 1.7F, 7.6F, 4.0F, 2.4F),
                 PartPose.ZERO);
 
-        // Separate face-framing locks on both sides, extending below the jaw.
+        // Face-framing locks on both sides, extending below the jaw.
         head.addOrReplaceChild("hair_front_left",
                 CubeListBuilder.create().texOffs(32, 0)
                         .addBox(-4.65F, -2.0F, -3.9F, 2.0F, 12.0F, 2.0F),
@@ -51,7 +62,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                         .addBox(2.65F, -2.0F, -3.9F, 2.0F, 12.0F, 2.0F),
                 PartPose.ZERO);
 
-        // Torso, jacket overlay, and a flared pleated-skirt silhouette.
+        // Torso, jacket overlay, collar, tie, and flared pleated-skirt silhouette.
         root.addOrReplaceChild("body",
                 CubeListBuilder.create().texOffs(16, 16)
                         .addBox(-4.0F, 0.0F, -2.0F, 8.0F, 12.0F, 4.0F)
@@ -60,7 +71,9 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                                 new CubeDeformation(0.25F))
                         .texOffs(0, 32)
                         .addBox(-4.4F, 8.5F, -2.4F, 8.8F, 4.5F, 4.8F,
-                                new CubeDeformation(0.15F)),
+                                new CubeDeformation(0.15F))
+                        .texOffs(0, 0)
+                        .addBox(-1.5F, 0.0F, -2.15F, 3.0F, 2.0F, 0.3F),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("right_arm",
@@ -96,5 +109,24 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 PartPose.offset(1.9F, 12.0F, 0.0F));
 
         return LayerDefinition.create(mesh, 64, 64);
+    }
+
+    @Override
+    public void setupAnim(MarinRenderState state) {
+        super.setupAnim(state);
+
+        // Head follows the entity's look direction.
+        head.yRot = state.yRot * ((float) Math.PI / 180.0F);
+        head.xRot = state.xRot * ((float) Math.PI / 180.0F);
+
+        // Alternating limb swing follows vanilla's living-entity animation data.
+        float swing = state.walkAnimationPos * 0.6662F;
+        float amount = state.walkAnimationSpeed;
+        rightArm.xRot = (float) Math.cos(swing + Math.PI) * 1.4F * amount;
+        leftArm.xRot = (float) Math.cos(swing) * 1.4F * amount;
+        rightLeg.xRot = (float) Math.cos(swing) * 1.4F * amount;
+        leftLeg.xRot = (float) Math.cos(swing + Math.PI) * 1.4F * amount;
+        rightArm.zRot = 0.0F;
+        leftArm.zRot = 0.0F;
     }
 }
