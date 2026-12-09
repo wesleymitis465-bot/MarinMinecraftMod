@@ -95,7 +95,7 @@ public final class MarinEntity extends PathfinderMob {
         super.addAdditionalSaveData(output);
         output.putInt("MarinFriendship", companionData.getFriendship());
         output.putInt("MarinTalks", companionData.getTalks());
-        output.putBoolean("MarinStaying", staying);
+        output.putInt("MarinStaying", staying ? 1 : 0);
         output.putString("MarinMood", companionData.getMood().name());
     }
 
@@ -104,7 +104,7 @@ public final class MarinEntity extends PathfinderMob {
         super.readAdditionalSaveData(input);
         companionData.setFriendship(input.getInt("MarinFriendship").orElse(0));
         companionData.setTalks(input.getInt("MarinTalks").orElse(0));
-        staying = input.getBoolean("MarinStaying").orElse(false);
+        staying = input.getInt("MarinStaying").orElse(0) != 0;
         String savedMood = input.getString("MarinMood").orElse("CALM");
         try {
             companionData.setMood(MarinCompanionData.Mood.valueOf(savedMood));
