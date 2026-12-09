@@ -43,3 +43,11 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Outfit commands: `/marin outfit school`, `/marin outfit casual`, `/marin outfit summer`, `/marin outfit cosplay`.
 - `/marin status` reports mood, follow/sit state, friendship, conversations, gifts, and outfit.
 - `/marin friendship` reports progress toward the next friendship stage.
+
+
+### Companion activities
+- The menu now includes Explore, Cosplay, and Relax activities.
+- Activities provide different dialogue and mood responses and earn a small amount of friendship.
+- Completed activity totals are saved with Marin.
+- The gift guide now lists every gift category and Marin's preference for it.
+- Commands: `/marin activity explore`, `/marin activity cosplay`, and `/marin activity relax`.
