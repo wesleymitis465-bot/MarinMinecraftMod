@@ -1,7 +1,6 @@
 package dev.marincompanion;
 
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,14 +14,17 @@ import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 
 public final class MarinEntity extends PathfinderMob {
     private final MarinCompanionData companionData = new MarinCompanionData();
     private boolean staying;
-    private boolean sitting;
     private int followRefresh;
 
-    public MarinEntity(EntityType<? extends MarinEntity> entityType, Level level) { super(entityType, level); }
+    public MarinEntity(EntityType<? extends MarinEntity> entityType, Level level) {
+        super(entityType, level);
+    }
 
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
@@ -40,36 +42,43 @@ public final class MarinEntity extends PathfinderMob {
     @Override
     protected InteractionResult mobInteract(Player player, InteractionHand hand) {
         if (this.level().isClientSide()) return InteractionResult.SUCCESS;
+
         ItemStack held = player.getItemInHand(hand);
         if (player.isShiftKeyDown() && held.isEmpty()) {
             staying = !staying;
-            sitting = staying;
             this.getNavigation().stop();
-            player.displayClientMessage(Component.literal(staying
+            player.sendSystemMessage(Component.literal(staying
                     ? "Marin: Okay! I'll stay right here."
-                    : "Marin: Got it! I'll follow you."), false);
+                    : "Marin: Got it! I'll follow you."));
             return InteractionResult.SUCCESS;
         }
+
         if (!held.isEmpty()) {
             String itemId = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
             MarinCompanionData.Gift gift = MarinCompanionData.giftFromItemId(itemId);
             MarinCompanionData.InteractionResult result = companionData.giveGift(gift);
             held.shrink(1);
-            player.displayClientMessage(Component.literal("Marin: " + result.dialogue()
-                    + " (+" + result.friendshipChange() + " relationship)"), false);
+            player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()
+                    + " (+" + result.friendshipChange() + " relationship)"));
             return InteractionResult.SUCCESS;
         }
+
         MarinCompanionData.InteractionResult result = companionData.talk();
-        player.displayClientMessage(Component.literal("Marin: " + result.dialogue()), false);
-        player.displayClientMessage(Component.literal("Relationship: " + companionData.getFriendshipStage()
-                + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"), false);
+        player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()));
+        player.sendSystemMessage(Component.literal("Relationship: " + companionData.getFriendshipStage()
+                + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
         return InteractionResult.SUCCESS;
     }
 
     @Override
     public void tick() {
         super.tick();
-        if (this.level().isClientSide() || staying) return;
+        if (this.level().isClientSide()) return;
+        if (staying) {
+            this.getNavigation().stop();
+            return;
+        }
+
         Player nearest = this.level().getNearestPlayer(this, 24.0);
         if (nearest != null && this.distanceToSqr(nearest) > 16.0 && ++followRefresh >= 10) {
             this.getNavigation().moveTo(nearest, 1.15);
@@ -77,27 +86,30 @@ public final class MarinEntity extends PathfinderMob {
         }
         if (nearest != null && this.distanceToSqr(nearest) > 144.0) {
             this.teleportTo(nearest.getX() + 1.0, nearest.getY(), nearest.getZ() + 1.0);
+            this.getNavigation().stop();
         }
     }
 
     @Override
-    protected void addAdditionalSaveData(CompoundTag tag) {
-        super.addAdditionalSaveData(tag);
-        tag.putInt("MarinFriendship", companionData.getFriendship());
-        tag.putInt("MarinTalks", companionData.getTalks());
-        tag.putBoolean("MarinStaying", staying);
-        tag.putBoolean("MarinSitting", sitting);
-        tag.putString("MarinMood", companionData.getMood().name());
+    protected void addAdditionalSaveData(ValueOutput output) {
+        super.addAdditionalSaveData(output);
+        output.putInt("MarinFriendship", companionData.getFriendship());
+        output.putInt("MarinTalks", companionData.getTalks());
+        output.putBoolean("MarinStaying", staying);
+        output.putString("MarinMood", companionData.getMood().name());
     }
 
     @Override
-    protected void readAdditionalSaveData(CompoundTag tag) {
-        super.readAdditionalSaveData(tag);
-        companionData.setFriendship(tag.getInt("MarinFriendship"));
-        companionData.setTalks(tag.getInt("MarinTalks"));
-        staying = tag.getBoolean("MarinStaying");
-        sitting = tag.getBoolean("MarinSitting");
-        try { companionData.setMood(MarinCompanionData.Mood.valueOf(tag.getString("MarinMood"))); }
-        catch (IllegalArgumentException ignored) { companionData.setMood(MarinCompanionData.Mood.CALM); }
+    protected void readAdditionalSaveData(ValueInput input) {
+        super.readAdditionalSaveData(input);
+        companionData.setFriendship(input.getInt("MarinFriendship").orElse(0));
+        companionData.setTalks(input.getInt("MarinTalks").orElse(0));
+        staying = input.getBoolean("MarinStaying").orElse(false);
+        String savedMood = input.getString("MarinMood").orElse("CALM");
+        try {
+            companionData.setMood(MarinCompanionData.Mood.valueOf(savedMood));
+        } catch (IllegalArgumentException ignored) {
+            companionData.setMood(MarinCompanionData.Mood.CALM);
+        }
     }
 }
