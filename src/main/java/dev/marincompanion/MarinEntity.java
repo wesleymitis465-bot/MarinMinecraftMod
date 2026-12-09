@@ -37,6 +37,10 @@ public final class MarinEntity extends PathfinderMob {
         return outfit;
     }
 
+    public boolean isMarinSitting() {
+        return sitting;
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return PathfinderMob.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 24.0)
