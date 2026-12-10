@@ -256,6 +256,11 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
             rightArm.xRot = -0.35F;
             leftArm.xRot = -0.35F;
         }
+        if (state.waving) {
+            // Raise the right arm and gently wave while the synchronized emote is active.
+            rightArm.xRot = -2.65F + (float) Math.sin(state.ageInTicks * 0.65F) * 0.18F;
+            rightArm.zRot = -0.22F;
+        }
         float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
         float hairBounce = (float) Math.sin(state.ageInTicks * 0.11F + walkSway) * 0.025F;
         sideHairLeft.zRot = hairSway;
