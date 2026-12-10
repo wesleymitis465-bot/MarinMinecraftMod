@@ -22,7 +22,7 @@ public final class MarinScreen extends Screen {
     @Override
     protected void init() {
         int left = (this.width - PANEL_WIDTH) / 2;
-        int panelHeight = 274;
+        int panelHeight = 300;
         int top = Math.max(8, (this.height - panelHeight) / 2);
         int right = left + 126;
         int x1 = left + 8;
