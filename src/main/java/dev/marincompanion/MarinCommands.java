@@ -28,6 +28,7 @@ public final class MarinCommands {
                     return 1;
                 }))
                 .then(Commands.literal("talk").executes(context -> run(context.getSource(), "talk")))
+                .then(Commands.literal("wave").executes(context -> run(context.getSource(), "wave")) )
                 .then(Commands.literal("follow").executes(context -> run(context.getSource(), "follow")))
                 .then(Commands.literal("sit").executes(context -> run(context.getSource(), "sit")))
                 .then(Commands.literal("outfit")
