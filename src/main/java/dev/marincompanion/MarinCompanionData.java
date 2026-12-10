@@ -4,7 +4,7 @@ import java.util.Locale;
 
 public final class MarinCompanionData {
     public enum Mood { HAPPY, CALM, SHY, UPSET }
-    public enum Activity { EXPLORE, COSPLAY, RELAX }
+    public enum Activity { EXPLORE, COSPLAY, RELAX, BUILD, PHOTOSHOOT }
     public enum Gift {
         COSMETICS, SWEETS, FLOWERS, FABRIC, DIAMOND, AMETHYST, GOLD,
         BOOKS, MUSIC, FOOD, STONE, ROTTEN_FLESH, OTHER
@@ -102,6 +102,16 @@ public final class MarinCompanionData {
                 change = 3;
                 mood = Mood.CALM;
                 line = "A quiet break was nice. It's good to slow down sometimes.";
+            }
+            case BUILD -> {
+                change = 6;
+                mood = Mood.HAPPY;
+                line = "Building together is so much fun! We should add more little details next.";
+            }
+            case PHOTOSHOOT -> {
+                change = 6;
+                mood = Mood.HAPPY;
+                line = "That was a great photoshoot! I love getting to show off a new outfit.";
             }
             default -> {
                 change = 0;
