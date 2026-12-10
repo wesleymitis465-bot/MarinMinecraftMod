@@ -15,6 +15,7 @@ public final class MarinRenderer extends MobRenderer<MarinEntity, MarinRenderSta
         super.extractRenderState(entity, state, partialTick);
         state.outfit = entity.getOutfit();
         state.sitting = entity.isMarinSitting();
+        state.waving = entity.isWaving();
     }
 
     @Override
