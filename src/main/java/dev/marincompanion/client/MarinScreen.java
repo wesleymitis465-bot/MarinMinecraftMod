@@ -22,7 +22,7 @@ public final class MarinScreen extends Screen {
     @Override
     protected void init() {
         int left = (this.width - PANEL_WIDTH) / 2;
-        int panelHeight = 300;
+        int panelHeight = 350;
         int top = Math.max(8, (this.height - panelHeight) / 2);
         int right = left + 126;
         int x1 = left + 8;
@@ -51,6 +51,9 @@ public final class MarinScreen extends Screen {
         addRenderableWidget(button("Wave", x2, y, BUTTON_WIDTH, () -> run("wave")));
         y += ROW_GAP;
         addRenderableWidget(button("Dance", x1, y, BUTTON_WIDTH, () -> run("dance")));
+        y += ROW_GAP;
+        addRenderableWidget(button("Build Together", x1, y, BUTTON_WIDTH, () -> run("activity build")));
+        addRenderableWidget(button("Photoshoot", x2, y, BUTTON_WIDTH, () -> run("activity photoshoot")));
         y += ROW_GAP;
         addRenderableWidget(button("Status", x1, y, BUTTON_WIDTH, () -> run("status")));
         addRenderableWidget(button("Close", x2, y, BUTTON_WIDTH, () -> onClose()));
