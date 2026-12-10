@@ -41,7 +41,9 @@ public final class MarinCommands {
                 .then(Commands.literal("activity")
                         .then(Commands.literal("explore").executes(context -> run(context.getSource(), "activity_explore")))
                         .then(Commands.literal("cosplay").executes(context -> run(context.getSource(), "activity_cosplay")))
-                        .then(Commands.literal("relax").executes(context -> run(context.getSource(), "activity_relax"))))
+                        .then(Commands.literal("relax").executes(context -> run(context.getSource(), "activity_relax")))
+                        .then(Commands.literal("build").executes(context -> run(context.getSource(), "activity_build")))
+                        .then(Commands.literal("photoshoot").executes(context -> run(context.getSource(), "activity_photoshoot"))))
                 .then(Commands.literal("name")
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(context -> {
                             Player player = context.getSource().getPlayerOrException();
