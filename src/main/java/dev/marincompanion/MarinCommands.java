@@ -37,6 +37,7 @@ public final class MarinCommands {
                         .then(Commands.literal("school").executes(context -> run(context.getSource(), "outfit_school")))
                         .then(Commands.literal("casual").executes(context -> run(context.getSource(), "outfit_casual")))
                         .then(Commands.literal("summer").executes(context -> run(context.getSource(), "outfit_summer")))
+                        .then(Commands.literal("beach").executes(context -> run(context.getSource(), "outfit_beach")))
                         .then(Commands.literal("cosplay").executes(context -> run(context.getSource(), "outfit_cosplay"))))
                 .then(Commands.literal("activity")
                         .then(Commands.literal("explore").executes(context -> run(context.getSource(), "activity_explore")))
@@ -74,7 +75,7 @@ public final class MarinCommands {
     }
 
     private static MarinEntity findNearby(Player player) {
-        return player.level().getEntitiesOfClass(MarinEntity.class, player.getBoundingBox().inflate(8.0),
+        return player.level().getEntitiesOfClass(MarinEntity.class, player.getBoundingBox().inflate(32.0),
                         MarinEntity::isAlive)
                 .stream()
                 .min(Comparator.comparingDouble(player::distanceToSqr))
@@ -82,7 +83,7 @@ public final class MarinCommands {
     }
 
     private static int missingMarin(Player player) {
-        player.sendSystemMessage(Component.literal("No Marin is nearby. Move within 8 blocks of her first."));
+        player.sendSystemMessage(Component.literal("No Marin is nearby. Move within 32 blocks of her first."));
         return 0;
     }
 }

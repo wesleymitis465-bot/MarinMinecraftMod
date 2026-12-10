@@ -195,7 +195,7 @@ public final class MarinEntity extends PathfinderMob {
                 .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
                 .append(Component.literal(" "))
                 .append(menuButton("Casual", "/marin outfit casual", getOutfit() == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
-        player.sendSystemMessage(menuButton("Summer", "/marin outfit summer", getOutfit() == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
+        player.sendSystemMessage(menuButton("Beach", "/marin outfit beach", getOutfit() == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
                 .append(Component.literal(" "))
                 .append(menuButton("Cosplay", "/marin outfit cosplay", getOutfit() == MarinAppearance.Outfit.COSPLAY ? ChatFormatting.GREEN : ChatFormatting.GRAY))
                 .append(Component.literal("   "))
@@ -243,7 +243,7 @@ public final class MarinEntity extends PathfinderMob {
             }
             case "outfit_school" -> setOutfit(player, MarinAppearance.Outfit.SCHOOL_UNIFORM);
             case "outfit_casual" -> setOutfit(player, MarinAppearance.Outfit.CASUAL);
-            case "outfit_summer" -> setOutfit(player, MarinAppearance.Outfit.SUMMER);
+            case "outfit_summer", "outfit_beach" -> setOutfit(player, MarinAppearance.Outfit.SUMMER);
             case "outfit_cosplay" -> setOutfit(player, MarinAppearance.Outfit.COSPLAY);
             case "activity_explore" -> doActivity(player, MarinCompanionData.Activity.EXPLORE);
             case "activity_cosplay" -> doActivity(player, MarinCompanionData.Activity.COSPLAY);

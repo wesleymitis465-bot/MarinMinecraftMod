@@ -41,7 +41,7 @@ public final class MarinScreen extends Screen {
         addRenderableWidget(button("School", x1, y, BUTTON_WIDTH, () -> run("outfit school")));
         addRenderableWidget(button("Casual", x2, y, BUTTON_WIDTH, () -> run("outfit casual")));
         y += ROW_GAP;
-        addRenderableWidget(button("Summer", x1, y, BUTTON_WIDTH, () -> run("outfit summer")));
+        addRenderableWidget(button("Beach", x1, y, BUTTON_WIDTH, () -> run("outfit beach")));
         addRenderableWidget(button("Cosplay Outfit", x2, y, BUTTON_WIDTH, () -> run("outfit cosplay")));
         y += ROW_GAP + 5;
         addRenderableWidget(button("Explore", x1, y, BUTTON_WIDTH, () -> run("activity explore")));
