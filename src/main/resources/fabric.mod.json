@@ -4,9 +4,14 @@
   "version": "${version}",
   "name": "Marin Companion",
   "description": "A client-side companion mod featuring Marin Kitagawa.",
-  "authors": ["Marin Companion"],
-  "environment": "client",
+  "authors": [
+    "Marin Companion"
+  ],
+  "environment": "*",
   "entrypoints": {
+    "main": [
+      "dev.marincompanion.MarinCompanion"
+    ],
     "client": [
       "dev.marincompanion.MarinCompanionClient"
     ]
