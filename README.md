@@ -23,7 +23,7 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 - Any other item: give it as a gift
 - Press **M** to open the full-screen companion controls (the key can be changed in Minecraft's Controls settings)
 - Companion menu: change outfits, view friendship, and see gift preferences
-- Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, `/marin gifts`, `/marin status`, `/marin activity explore|cosplay|relax`, `/marin wave`, `/marin dance`, and `/marin name <name>`
+- Commands: `/marin menu`, `/marin talk`, `/marin follow`, `/marin sit`, `/marin outfit`, `/marin friendship`, `/marin gifts`, `/marin status`, `/marin activity explore|cosplay|relax|build|photoshoot`, `/marin wave`, `/marin dance`, and `/marin name <name>`
 - Summon command: `/summon marincompanion:marin`
 
 ## Current limitations
@@ -65,6 +65,7 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 
 - Marin's idle and walking animations include subtle breathing, body sway, skirt movement, head tilt, and hair motion.
 - `/marin wave` triggers a short synchronized wave; `/marin dance` triggers a temporary dance animation.
+- New Build Together and Photoshoot activities add distinct dialogue, mood changes, and friendship progress.
 
 
 ### Multiplayer visual synchronization
