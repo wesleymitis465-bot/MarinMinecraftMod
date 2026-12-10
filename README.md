@@ -27,7 +27,7 @@ A Fabric mod for Minecraft Java 26.2 that adds Marin as a summonable companion.
 
 ## Current limitations
 
-- The M-key companion control screen has a dark framed panel, title, and clickable controls. It sends server commands; layout and all interactions still need in-game testing.
+- The M-key companion control screen provides clickable controls and sends server commands; its visual layout and all interactions still need in-game testing.
 - Four separate outfit texture atlases are selected by the renderer, alongside outfit-specific model details. Their UV alignment, colors, and final appearance still need in-game inspection.
 - Follow behavior remembers the UUID of the most recent player who interacts with Marin and prioritizes that player; if they are unavailable, it falls back to the nearest player.
 - The model now has subtle idle breathing/cloth movement and a seated pose; the model and interactions still need in-game visual and multiplayer testing.
