@@ -188,7 +188,8 @@ public final class MarinEntity extends PathfinderMob {
             }
             case "outfit" -> {
                 MarinAppearance.Outfit[] outfits = MarinAppearance.Outfit.values();
-                setOutfit(outfits[(getOutfit().ordinal() + 1) % outfits.length]);
+                int nextIndex = (getOutfit().ordinal() + 1) % outfits.length;
+                setOutfit(outfits[nextIndex]);
                 player.sendSystemMessage(Component.literal("Marin's outfit is now "
                         + getOutfit().name().replace('_', ' ').toLowerCase() + "."));
             }

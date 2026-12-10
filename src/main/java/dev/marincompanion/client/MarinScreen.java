@@ -7,8 +7,8 @@ import net.minecraft.network.chat.Component;
 
 /** A merchant-style companion screen with separate action categories. */
 public final class MarinScreen extends Screen {
-    private static final int PANEL_WIDTH = 310;
-    private static final int PANEL_HEIGHT = 238;
+    private static final int PANEL_WIDTH = 326;
+    private static final int PANEL_HEIGHT = 246;
     private Tab selectedTab = Tab.MAIN;
 
     private enum Tab { MAIN, OUTFITS, ACTIVITIES, FRIENDSHIP }
@@ -27,16 +27,16 @@ public final class MarinScreen extends Screen {
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
         int tabY = top + 34;
-        int tabW = 72;
-        addRenderableWidget(tab("Main", left + 10, tabY, tabW, Tab.MAIN));
-        addRenderableWidget(tab("Outfits", left + 86, tabY, tabW, Tab.OUTFITS));
-        addRenderableWidget(tab("Activities", left + 162, tabY, tabW, Tab.ACTIVITIES));
-        addRenderableWidget(tab("Bond", left + 238, tabY, tabW, Tab.FRIENDSHIP));
+        int tabW = 74;
+        addRenderableWidget(tab("Main", left + 8, tabY, tabW, Tab.MAIN));
+        addRenderableWidget(tab("Outfits", left + 88, tabY, tabW, Tab.OUTFITS));
+        addRenderableWidget(tab("Activities", left + 168, tabY, tabW, Tab.ACTIVITIES));
+        addRenderableWidget(tab("Bond", left + 248, tabY, tabW, Tab.FRIENDSHIP));
 
         int x1 = left + 16;
-        int x2 = left + 160;
-        int y = top + 78;
-        int bw = 134;
+        int x2 = left + 168;
+        int y = top + 82;
+        int bw = 142;
         int bh = 22;
         switch (selectedTab) {
             case MAIN -> {
@@ -52,7 +52,7 @@ public final class MarinScreen extends Screen {
                 addAction("Summer / Beach", x2, y, bw, bh, "outfit beach");
                 addAction("Casual", x1, y + 34, bw, bh, "outfit casual");
                 addAction("Cosplay", x2, y + 34, bw, bh, "outfit cosplay");
-                addAction("Cycle Outfit", x1, y + 68, bw, bh, "outfit");
+                addAction("Cycle Outfit", left + 92, y + 68, 142, bh, "outfit");
             }
             case ACTIVITIES -> {
                 addAction("Explore", x1, y, bw, bh, "activity explore");
@@ -66,12 +66,12 @@ public final class MarinScreen extends Screen {
                 addAction("Gift Guide", x2, y, bw, bh, "gifts");
             }
         }
-        addRenderableWidget(Button.builder(Component.literal("Done"), button -> onClose())
+        addRenderableWidget(Button.builder(Component.literal("Close"), button -> onClose())
                 .bounds(left + PANEL_WIDTH - 88, top + PANEL_HEIGHT - 31, 76, 20).build());
     }
 
     private Button tab(String label, int x, int y, int width, Tab tab) {
-        String shown = selectedTab == tab ? "• " + label : label;
+        String shown = selectedTab == tab ? "◆ " + label : label;
         return Button.builder(Component.literal(shown), button -> {
             selectedTab = tab;
             rebuildMenu();

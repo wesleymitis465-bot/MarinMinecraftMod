@@ -164,7 +164,6 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(16, 32)
                         .addBox(-4.3F, 0.0F, -2.3F, 8.6F, 8.0F, 0.6F,
                                 new CubeDeformation(0.12F))
-                        .addBox(-3.7F, -1.0F, 1.65F, 7.4F, 5.0F, 1.0F)
                         .addBox(-1.3F, 5.2F, -2.75F, 2.6F, 2.0F, 0.45F),
                 PartPose.ZERO);
         root.addOrReplaceChild("summer_details",
@@ -179,13 +178,12 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                         .addBox(-5.0F, -0.2F, -2.5F, 10.0F, 3.0F, 0.8F)
                         .addBox(-5.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F)
                         .addBox(4.2F, 2.0F, -2.3F, 1.0F, 6.0F, 0.7F)
-                        .addBox(-5.8F, 1.0F, 1.2F, 11.6F, 7.0F, 1.0F)
                         .addBox(-2.0F, -2.0F, -2.8F, 4.0F, 1.8F, 0.5F),
                 PartPose.ZERO);
 
         root.addOrReplaceChild("right_arm",
                 CubeListBuilder.create().texOffs(40, 16)
-                        .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F)
+                        .addBox(-1.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F)
                         .texOffs(40, 32)
                         .addBox(-1.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F,
                                 new CubeDeformation(0.25F)),
@@ -193,7 +191,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
 
         root.addOrReplaceChild("left_arm",
                 CubeListBuilder.create().texOffs(32, 48)
-                        .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F)
+                        .addBox(-2.0F, -2.0F, -2.0F, 3.0F, 12.0F, 4.0F)
                         .texOffs(48, 48)
                         .addBox(-3.0F, -2.0F, -2.0F, 4.0F, 12.0F, 4.0F,
                                 new CubeDeformation(0.25F)),
@@ -256,6 +254,8 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         leftLeg.xRot = (float) Math.cos(swing + Math.PI) * 1.4F * amount;
         rightArm.zRot = 0.0F;
         leftArm.zRot = 0.0F;
+        rightArm.yRot = 0.0F;
+        leftArm.yRot = 0.0F;
         rightLeg.zRot = 0.0F;
         leftLeg.zRot = 0.0F;
         if (!state.sitting && amount < 0.08F) {
@@ -288,7 +288,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
             rightLeg.xRot = dance * 0.18F;
             leftLeg.xRot = -dance * 0.18F;
         }
-        float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
+        float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.022F;
         float hairBounce = (float) Math.sin(state.ageInTicks * 0.11F + walkSway) * 0.025F;
         sideHairLeft.zRot = hairSway;
         sideHairRight.zRot = -hairSway;
@@ -296,7 +296,7 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         rearHairRight.zRot = -hairSway * 0.7F;
         hairBack.zRot = -hairSway * 0.35F;
         // The ponytail lags gently behind head movement and walking.
-        ponytail.zRot = -hairSway * 1.8F - walkSway * 0.035F;
+        ponytail.zRot = -hairSway * 1.2F - walkSway * 0.02F;
         ponytail.xRot = hairBounce - walkSway * 0.025F;
         ponytailTip.zRot = hairSway * 0.8F;
         hairFrontLeft.zRot = hairSway * 0.55F;
