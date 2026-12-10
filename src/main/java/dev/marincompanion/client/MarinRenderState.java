@@ -7,4 +7,5 @@ public final class MarinRenderState extends LivingEntityRenderState {
     public MarinAppearance.Outfit outfit = MarinAppearance.DEFAULT_OUTFIT;
     public boolean sitting;
     public boolean waving;
+    public boolean dancing;
 }
