@@ -50,6 +50,8 @@ public final class MarinScreen extends Screen {
         addRenderableWidget(button("Cosplay Activity", x1, y, BUTTON_WIDTH, () -> run("activity cosplay")));
         addRenderableWidget(button("Wave", x2, y, BUTTON_WIDTH, () -> run("wave")));
         y += ROW_GAP;
+        addRenderableWidget(button("Dance", x1, y, BUTTON_WIDTH, () -> run("dance")));
+        y += ROW_GAP;
         addRenderableWidget(button("Status", x1, y, BUTTON_WIDTH, () -> run("status")));
         addRenderableWidget(button("Close", x2, y, BUTTON_WIDTH, () -> onClose()));
     }
