@@ -35,9 +35,12 @@ public final class MarinEntity extends PathfinderMob {
             SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> DATA_WAVING =
             SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final EntityDataAccessor<Boolean> DATA_DANCING =
+            SynchedEntityData.defineId(MarinEntity.class, EntityDataSerializers.BOOLEAN);
 
     private int followRefresh;
     private int waveTicks;
+    private int danceTicks;
     private String followTargetId = "";
 
     public MarinEntity(EntityType<? extends MarinEntity> entityType, Level level) {
@@ -58,6 +61,10 @@ public final class MarinEntity extends PathfinderMob {
         return this.entityData.get(DATA_WAVING);
     }
 
+    public boolean isDancing() {
+        return this.entityData.get(DATA_DANCING);
+    }
+
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
@@ -65,6 +72,7 @@ public final class MarinEntity extends PathfinderMob {
         builder.define(DATA_SITTING, false);
         builder.define(DATA_OUTFIT, MarinAppearance.DEFAULT_OUTFIT.ordinal());
         builder.define(DATA_WAVING, false);
+        builder.define(DATA_DANCING, false);
     }
 
     private boolean isStaying() {
@@ -176,7 +184,9 @@ public final class MarinEntity extends PathfinderMob {
                 .append(Component.literal(" "))
                 .append(menuButton("Relax", "/marin activity relax", ChatFormatting.YELLOW))
                 .append(Component.literal(" "))
-                .append(menuButton("Wave", "/marin wave", ChatFormatting.LIGHT_PURPLE)));
+                .append(menuButton("Wave", "/marin wave", ChatFormatting.LIGHT_PURPLE))
+                .append(Component.literal(" "))
+                .append(menuButton("Dance", "/marin dance", ChatFormatting.GOLD)));
         player.sendSystemMessage(Component.literal("OUTFITS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
                 .append(Component.literal("  "))
                 .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
@@ -236,9 +246,18 @@ public final class MarinEntity extends PathfinderMob {
             case "activity_cosplay" -> doActivity(player, MarinCompanionData.Activity.COSPLAY);
             case "activity_relax" -> doActivity(player, MarinCompanionData.Activity.RELAX);
             case "wave" -> {
+                danceTicks = 0;
+                this.entityData.set(DATA_DANCING, false);
                 waveTicks = 40;
                 this.entityData.set(DATA_WAVING, true);
                 player.sendSystemMessage(Component.literal("Marin: Hey! Over here! *waves*"));
+            }
+            case "dance" -> {
+                waveTicks = 0;
+                this.entityData.set(DATA_WAVING, false);
+                danceTicks = 120;
+                this.entityData.set(DATA_DANCING, true);
+                player.sendSystemMessage(Component.literal("Marin: Dance break! Let's have some fun!"));
             }
             case "status" -> {
                 player.sendSystemMessage(Component.literal("MARIN'S STATUS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
@@ -290,6 +309,10 @@ public final class MarinEntity extends PathfinderMob {
         if (waveTicks > 0) {
             waveTicks--;
             if (waveTicks == 0) this.entityData.set(DATA_WAVING, false);
+        }
+        if (danceTicks > 0) {
+            danceTicks--;
+            if (danceTicks == 0) this.entityData.set(DATA_DANCING, false);
         }
         if (isStaying() || isMarinSitting()) {
             this.getNavigation().stop();
