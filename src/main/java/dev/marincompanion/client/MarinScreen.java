@@ -22,7 +22,7 @@ public final class MarinScreen extends Screen {
     @Override
     protected void init() {
         int left = (this.width - PANEL_WIDTH) / 2;
-        int panelHeight = 250;
+        int panelHeight = 274;
         int top = Math.max(8, (this.height - panelHeight) / 2);
         int right = left + 126;
         int x1 = left + 8;
@@ -48,9 +48,10 @@ public final class MarinScreen extends Screen {
         addRenderableWidget(button("Relax", x2, y, BUTTON_WIDTH, () -> run("activity relax")));
         y += ROW_GAP;
         addRenderableWidget(button("Cosplay Activity", x1, y, BUTTON_WIDTH, () -> run("activity cosplay")));
-        addRenderableWidget(button("Status", x2, y, BUTTON_WIDTH, () -> run("status")));
-        y += ROW_GAP + 5;
-        addRenderableWidget(button("Close", left + 8, y, PANEL_WIDTH - 16, () -> onClose()));
+        addRenderableWidget(button("Wave", x2, y, BUTTON_WIDTH, () -> run("wave")));
+        y += ROW_GAP;
+        addRenderableWidget(button("Status", x1, y, BUTTON_WIDTH, () -> run("status")));
+        addRenderableWidget(button("Close", x2, y, BUTTON_WIDTH, () -> onClose()));
     }
 
     private Button button(String label, int x, int y, int width, Runnable action) {
