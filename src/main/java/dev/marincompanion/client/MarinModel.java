@@ -23,6 +23,9 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     private final ModelPart rightLeg;
     private final ModelPart leftLeg;
     private final ModelPart fringe;
+    private final ModelPart hairBack;
+    private final ModelPart hairFrontLeft;
+    private final ModelPart hairFrontRight;
     private final ModelPart sideHairLeft;
     private final ModelPart sideHairRight;
     private final ModelPart rearHairLeft;
@@ -42,6 +45,9 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         this.rightLeg = root.getChild("right_leg");
         this.leftLeg = root.getChild("left_leg");
         this.fringe = head.getChild("fringe");
+        this.hairBack = head.getChild("hair_back");
+        this.hairFrontLeft = head.getChild("hair_front_left");
+        this.hairFrontRight = head.getChild("hair_front_right");
         this.sideHairLeft = head.getChild("side_hair_left");
         this.sideHairRight = head.getChild("side_hair_right");
         this.rearHairLeft = head.getChild("rear_hair_left");
@@ -251,10 +257,16 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
             leftArm.xRot = -0.35F;
         }
         float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
+        float hairBounce = (float) Math.sin(state.ageInTicks * 0.11F + walkSway) * 0.025F;
         sideHairLeft.zRot = hairSway;
         sideHairRight.zRot = -hairSway;
         rearHairLeft.zRot = hairSway * 0.7F;
         rearHairRight.zRot = -hairSway * 0.7F;
-        fringe.xRot = head.xRot * 0.08F;
+        hairBack.zRot = -hairSway * 0.35F;
+        hairFrontLeft.zRot = hairSway * 0.55F;
+        hairFrontRight.zRot = -hairSway * 0.55F;
+        hairFrontLeft.xRot = hairBounce;
+        hairFrontRight.xRot = hairBounce;
+        fringe.xRot = head.xRot * 0.08F + hairBounce * 0.2F;
     }
 }
