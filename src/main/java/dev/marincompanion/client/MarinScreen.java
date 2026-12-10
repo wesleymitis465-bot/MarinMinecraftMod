@@ -1,7 +1,6 @@
 package dev.marincompanion.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -20,10 +19,10 @@ public final class MarinScreen extends Screen {
 
     @Override
     protected void init() {
-        rebuildWidgets();
+        rebuildMenu();
     }
 
-    private void rebuildWidgets() {
+    private void rebuildMenu() {
         clearWidgets();
         int left = (width - PANEL_WIDTH) / 2;
         int top = (height - PANEL_HEIGHT) / 2;
@@ -75,7 +74,7 @@ public final class MarinScreen extends Screen {
         String shown = selectedTab == tab ? "• " + label : label;
         return Button.builder(Component.literal(shown), button -> {
             selectedTab = tab;
-            rebuildWidgets();
+            rebuildMenu();
         }).bounds(x, y, width, 20).build();
     }
 
@@ -89,29 +88,6 @@ public final class MarinScreen extends Screen {
         if (minecraft.getConnection() != null) {
             minecraft.getConnection().sendCommand("marin " + action);
         }
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        renderBackground(graphics, mouseX, mouseY, partialTick);
-        int left = (width - PANEL_WIDTH) / 2;
-        int top = (height - PANEL_HEIGHT) / 2;
-
-        // Warm merchant-menu frame with a darker inset and gold trim.
-        graphics.fill(left - 2, top - 2, left + PANEL_WIDTH + 2, top + PANEL_HEIGHT + 2, 0xFF392B35);
-        graphics.fill(left, top, left + PANEL_WIDTH, top + PANEL_HEIGHT, 0xFFE2D3B7);
-        graphics.fill(left + 3, top + 3, left + PANEL_WIDTH - 3, top + PANEL_HEIGHT - 3, 0xFF4A3B45);
-        graphics.fill(left + 5, top + 5, left + PANEL_WIDTH - 5, top + 29, 0xFF755263);
-        graphics.drawCenteredString(font, Component.literal("MARIN  •  COMPANION"), width / 2, top + 12, 0xFFFFE8C7);
-        graphics.drawCenteredString(font, Component.literal("Choose what you'd like to do"), width / 2, top + 62, 0xFFFFE8C7);
-        String hint = switch (selectedTab) {
-            case MAIN -> "Spend time together";
-            case OUTFITS -> "Choose her look";
-            case ACTIVITIES -> "Pick an activity";
-            case FRIENDSHIP -> "Get to know Marin";
-        };
-        graphics.drawCenteredString(font, Component.literal(hint), width / 2, top + PANEL_HEIGHT - 48, 0xFFE8D8C8);
-        super.render(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override

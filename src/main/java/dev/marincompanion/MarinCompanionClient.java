@@ -40,7 +40,7 @@ public final class MarinCompanionClient implements ClientModInitializer {
                         .getKey(player.getItemInHand(hand).getItem()).toString();
                 if (player.getItemInHand(hand).isEmpty()
                         || itemId.endsWith(":book") || itemId.endsWith(":written_book")) {
-                    Minecraft.getInstance().setScreen(new MarinScreen());
+                    Minecraft.getInstance().gui.setScreen(new MarinScreen());
                     return InteractionResult.SUCCESS;
                 }
             }
@@ -50,7 +50,7 @@ public final class MarinCompanionClient implements ClientModInitializer {
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU_KEY.consumeClick()) {
                 if (client.player != null && client.level != null) {
-                    client.setScreen(new MarinScreen());
+                    client.gui.setScreen(new MarinScreen());
                 }
             }
         });
