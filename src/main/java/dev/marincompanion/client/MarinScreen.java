@@ -1,7 +1,6 @@
 package dev.marincompanion.client;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -15,7 +14,6 @@ public final class MarinScreen extends Screen {
     private static final int BUTTON_WIDTH = 112;
     private static final int BUTTON_HEIGHT = 20;
     private static final int ROW_GAP = 24;
-    private static final int PANEL_HEIGHT = 250;
 
     public MarinScreen() {
         super(Component.literal("Marin - Companion"));
@@ -24,7 +22,8 @@ public final class MarinScreen extends Screen {
     @Override
     protected void init() {
         int left = (this.width - PANEL_WIDTH) / 2;
-        int top = Math.max(8, (this.height - PANEL_HEIGHT) / 2);
+        int panelHeight = 250;
+        int top = Math.max(8, (this.height - panelHeight) / 2);
         int right = left + 126;
         int x1 = left + 8;
         int x2 = right;
@@ -52,27 +51,6 @@ public final class MarinScreen extends Screen {
         addRenderableWidget(button("Status", x2, y, BUTTON_WIDTH, () -> run("status")));
         y += ROW_GAP + 5;
         addRenderableWidget(button("Close", left + 8, y, PANEL_WIDTH - 16, () -> onClose()));
-    }
-
-    @Override
-    protected void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.renderBackground(graphics, mouseX, mouseY, partialTick);
-        int left = (this.width - PANEL_WIDTH) / 2;
-        int top = Math.max(8, (this.height - PANEL_HEIGHT) / 2);
-        int right = left + PANEL_WIDTH;
-        int bottom = top + PANEL_HEIGHT;
-        graphics.fill(left, top, right, bottom, 0xE8171824);
-        graphics.fill(left, top, right, top + 2, 0xFFFFA8D4);
-        graphics.fill(left, bottom - 2, right, bottom, 0xFFFFA8D4);
-        graphics.fill(left, top, left + 2, bottom, 0xFFFFA8D4);
-        graphics.fill(right - 2, top, right, bottom, 0xFFFFA8D4);
-        graphics.fill(left + 8, top + 29, right - 8, top + 30, 0xFF73506D);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        super.render(graphics, mouseX, mouseY, partialTick);
-        graphics.drawCenteredString(this.font, this.title, this.width / 2, Math.max(8, (this.height - PANEL_HEIGHT) / 2) + 11, 0xFFFFC6E5);
     }
 
     private Button button(String label, int x, int y, int width, Runnable action) {
