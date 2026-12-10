@@ -6,9 +6,6 @@ import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
 public final class MarinRenderer extends MobRenderer<MarinEntity, MarinRenderState, MarinModel> {
-    private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath("marincompanion", "textures/entity/marin.png");
-
     public MarinRenderer(EntityRendererProvider.Context context) {
         super(context, new MarinModel(context.bakeLayer(MarinModelLayers.MARIN)), 0.35F);
     }
@@ -27,6 +24,12 @@ public final class MarinRenderer extends MobRenderer<MarinEntity, MarinRenderSta
 
     @Override
     public Identifier getTextureLocation(MarinRenderState state) {
-        return TEXTURE;
+        String texture = switch (state.outfit) {
+            case SCHOOL_UNIFORM -> "marin_school.png";
+            case CASUAL -> "marin_casual.png";
+            case SUMMER -> "marin_summer.png";
+            case COSPLAY -> "marin_cosplay.png";
+        };
+        return Identifier.fromNamespaceAndPath("marincompanion", "textures/entity/" + texture);
     }
 }
