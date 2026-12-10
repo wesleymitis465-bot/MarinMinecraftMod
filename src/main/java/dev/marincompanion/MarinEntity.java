@@ -187,6 +187,9 @@ public final class MarinEntity extends PathfinderMob {
                 .append(menuButton("Wave", "/marin wave", ChatFormatting.LIGHT_PURPLE))
                 .append(Component.literal(" "))
                 .append(menuButton("Dance", "/marin dance", ChatFormatting.GOLD)));
+        player.sendSystemMessage(menuButton("Build together", "/marin activity build", ChatFormatting.GREEN)
+                .append(Component.literal("   "))
+                .append(menuButton("Photoshoot", "/marin activity photoshoot", ChatFormatting.LIGHT_PURPLE)));
         player.sendSystemMessage(Component.literal("OUTFITS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
                 .append(Component.literal("  "))
                 .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
@@ -245,6 +248,8 @@ public final class MarinEntity extends PathfinderMob {
             case "activity_explore" -> doActivity(player, MarinCompanionData.Activity.EXPLORE);
             case "activity_cosplay" -> doActivity(player, MarinCompanionData.Activity.COSPLAY);
             case "activity_relax" -> doActivity(player, MarinCompanionData.Activity.RELAX);
+            case "activity_build" -> doActivity(player, MarinCompanionData.Activity.BUILD);
+            case "activity_photoshoot" -> doActivity(player, MarinCompanionData.Activity.PHOTOSHOOT);
             case "wave" -> {
                 danceTicks = 0;
                 this.entityData.set(DATA_DANCING, false);
