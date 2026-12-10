@@ -154,62 +154,13 @@ public final class MarinEntity extends PathfinderMob {
             return InteractionResult.SUCCESS;
         }
 
-        MarinCompanionData.InteractionResult result = companionData.talk();
-        player.sendSystemMessage(Component.literal("Marin: " + result.dialogue()));
-        player.sendSystemMessage(Component.literal("Friendship: " + companionData.getFriendshipStage()
-                + " (" + companionData.getFriendship() + "/" + MarinCompanionData.MAX_FRIENDSHIP + ")"));
-        player.sendSystemMessage(Component.literal("Companion controls: hold a clock to toggle follow/stay, "
-                + "a stick to sit/stand, or a book to open the controls. Use Change Outfit in the menu."));
+        // The client-side entity interaction opens MarinScreen; do not print a menu in chat.
         return InteractionResult.SUCCESS;
     }
 
+    /** The client opens the actual screen; this method remains for command compatibility. */
     public void openCompanionMenu(Player player) {
-        player.sendSystemMessage(Component.literal("━━━━━━━━ MARIN · COMPANION MENU ━━━━━━━━")
-                .withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
-        player.sendSystemMessage(Component.literal("Choose an action:"));
-        player.sendSystemMessage(menuButton("Talk", "/marin talk", ChatFormatting.GREEN)
-                .append(Component.literal("   "))
-                .append(menuButton(isStaying() ? "Follow me" : "Stay here", "/marin follow", ChatFormatting.AQUA)));
-        player.sendSystemMessage(menuButton(isMarinSitting() ? "Stand up" : "Sit down", "/marin sit", ChatFormatting.YELLOW)
-                .append(Component.literal("   "))
-                .append(menuButton("Change outfit", "/marin outfit", ChatFormatting.LIGHT_PURPLE)));
-        player.sendSystemMessage(menuButton("Friendship", "/marin friendship", ChatFormatting.GOLD)
-                .append(Component.literal("   "))
-                .append(menuButton("Gift preferences", "/marin gifts", ChatFormatting.BLUE)));
-        player.sendSystemMessage(Component.literal("ACTIVITIES").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
-                .append(Component.literal("  "))
-                .append(menuButton("Explore", "/marin activity explore", ChatFormatting.GREEN))
-                .append(Component.literal(" "))
-                .append(menuButton("Cosplay", "/marin activity cosplay", ChatFormatting.AQUA))
-                .append(Component.literal(" "))
-                .append(menuButton("Relax", "/marin activity relax", ChatFormatting.YELLOW))
-                .append(Component.literal(" "))
-                .append(menuButton("Wave", "/marin wave", ChatFormatting.LIGHT_PURPLE))
-                .append(Component.literal(" "))
-                .append(menuButton("Dance", "/marin dance", ChatFormatting.GOLD)));
-        player.sendSystemMessage(menuButton("Build together", "/marin activity build", ChatFormatting.GREEN)
-                .append(Component.literal("   "))
-                .append(menuButton("Photoshoot", "/marin activity photoshoot", ChatFormatting.LIGHT_PURPLE)));
-        player.sendSystemMessage(Component.literal("OUTFITS").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)
-                .append(Component.literal("  "))
-                .append(menuButton("School", "/marin outfit school", getOutfit() == MarinAppearance.Outfit.SCHOOL_UNIFORM ? ChatFormatting.GREEN : ChatFormatting.GRAY))
-                .append(Component.literal(" "))
-                .append(menuButton("Casual", "/marin outfit casual", getOutfit() == MarinAppearance.Outfit.CASUAL ? ChatFormatting.GREEN : ChatFormatting.GRAY)));
-        player.sendSystemMessage(menuButton("Beach", "/marin outfit beach", getOutfit() == MarinAppearance.Outfit.SUMMER ? ChatFormatting.GREEN : ChatFormatting.GRAY)
-                .append(Component.literal(" "))
-                .append(menuButton("Cosplay", "/marin outfit cosplay", getOutfit() == MarinAppearance.Outfit.COSPLAY ? ChatFormatting.GREEN : ChatFormatting.GRAY))
-                .append(Component.literal("   "))
-                .append(menuButton("Status", "/marin status", ChatFormatting.AQUA)));
-        player.sendSystemMessage(Component.literal("Current outfit: "
-                + getOutfit().name().replace('_', ' ').toLowerCase())
-                .withStyle(ChatFormatting.GRAY));
-        player.sendSystemMessage(Component.literal("Tip: click any green/colored option above.")
-                .withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC));
-    }
-
-    private MutableComponent menuButton(String label, String command, ChatFormatting color) {
-        return Component.literal("[ " + label + " ]").withStyle(style ->
-                style.withColor(color).withBold(true).withClickEvent(new ClickEvent.RunCommand(command)));
+        player.sendSystemMessage(Component.literal("Right-click Marin with an empty hand to open her menu."));
     }
 
     public void runMenuAction(Player player, String action) {

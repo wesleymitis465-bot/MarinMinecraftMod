@@ -8,9 +8,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,12 +24,8 @@ public final class MarinCompanionClient implements ClientModInitializer {
             Identifier.fromNamespaceAndPath(MOD_ID, "controls")
     );
     private static final KeyMapping OPEN_MENU_KEY = KeyMappingHelper.registerKeyMapping(
-            new KeyMapping(
-                    "key.marincompanion.open_menu",
-                    InputConstants.Type.KEYSYM,
-                    InputConstants.KEY_M,
-                    KEY_CATEGORY
-            )
+            new KeyMapping("key.marincompanion.open_menu", InputConstants.Type.KEYSYM,
+                    InputConstants.KEY_M, KEY_CATEGORY)
     );
 
     @Override
@@ -35,14 +33,27 @@ public final class MarinCompanionClient implements ClientModInitializer {
         MarinModelLayers.register();
         EntityRendererRegistry.register(MarinEntityTypes.MARIN, MarinRenderer::new);
 
+        // Empty-hand right-click (or book click) opens the real client screen.
+        UseEntityCallback.EVENT.register((player, world, hand, entity, hitResult) -> {
+            if (world.isClientSide() && entity instanceof MarinEntity) {
+                String itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM
+                        .getKey(player.getItemInHand(hand).getItem()).toString();
+                if (player.getItemInHand(hand).isEmpty()
+                        || itemId.endsWith(":book") || itemId.endsWith(":written_book")) {
+                    Minecraft.getInstance().setScreen(new MarinScreen());
+                    return InteractionResult.SUCCESS;
+                }
+            }
+            return InteractionResult.PASS;
+        });
+
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (OPEN_MENU_KEY.consumeClick()) {
                 if (client.player != null && client.level != null) {
-                    client.gui.setScreen(new MarinScreen());
+                    client.setScreen(new MarinScreen());
                 }
             }
         });
-
-        LOGGER.info("Marin's 3D model, renderer, and companion menu key registered.");
+        LOGGER.info("Marin's merchant-style companion menu registered.");
     }
 }
