@@ -257,9 +257,21 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
             leftArm.xRot = -0.35F;
         }
         if (state.waving) {
-            // Raise the right arm and gently wave while the synchronized emote is active.
-            rightArm.xRot = -2.65F + (float) Math.sin(state.ageInTicks * 0.65F) * 0.18F;
-            rightArm.zRot = -0.22F;
+            // Raise the right arm and wave it side-to-side while the synchronized emote is active.
+            rightArm.xRot = -2.65F;
+            rightArm.zRot = -0.22F + (float) Math.sin(state.ageInTicks * 0.8F) * 0.42F;
+        }
+        if (state.dancing) {
+            float dance = (float) Math.sin(state.ageInTicks * 0.42F);
+            body.zRot = dance * 0.12F;
+            head.zRot = -dance * 0.08F;
+            rightArm.xRot = -0.9F + dance * 0.28F;
+            leftArm.xRot = -0.9F - dance * 0.28F;
+            rightArm.zRot = -0.35F;
+            leftArm.zRot = 0.35F;
+            skirt.zRot = dance * 0.12F;
+            rightLeg.xRot = dance * 0.18F;
+            leftLeg.xRot = -dance * 0.18F;
         }
         float hairSway = (float) Math.sin(state.ageInTicks * 0.08F) * 0.035F;
         float hairBounce = (float) Math.sin(state.ageInTicks * 0.11F + walkSway) * 0.025F;
