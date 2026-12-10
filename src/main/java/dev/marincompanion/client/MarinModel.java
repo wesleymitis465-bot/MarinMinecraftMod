@@ -30,6 +30,8 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
     private final ModelPart sideHairRight;
     private final ModelPart rearHairLeft;
     private final ModelPart rearHairRight;
+    private final ModelPart ponytail;
+    private final ModelPart ponytailTip;
     private final ModelPart schoolDetails;
     private final ModelPart casualDetails;
     private final ModelPart summerDetails;
@@ -52,6 +54,8 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         this.sideHairRight = head.getChild("side_hair_right");
         this.rearHairLeft = head.getChild("rear_hair_left");
         this.rearHairRight = head.getChild("rear_hair_right");
+        this.ponytail = head.getChild("ponytail");
+        this.ponytailTip = ponytail.getChild("ponytail_tip");
         this.schoolDetails = root.getChild("school_details");
         this.casualDetails = root.getChild("casual_details");
         this.summerDetails = root.getChild("summer_details");
@@ -108,6 +112,17 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
                 CubeListBuilder.create().texOffs(32, 16)
                         .addBox(0.3F, 5.0F, 2.5F, 3.8F, 8.0F, 1.8F),
                 PartPose.ZERO);
+
+        // A long high ponytail adds Marin's recognizable back silhouette.
+        PartDefinition ponytail = head.addOrReplaceChild("ponytail",
+                CubeListBuilder.create().texOffs(32, 16)
+                        .addBox(-1.7F, -0.5F, 3.0F, 3.4F, 8.0F, 3.0F)
+                        .addBox(-2.0F, 5.0F, 4.0F, 4.0F, 7.0F, 2.6F),
+                PartPose.offset(0.0F, -1.0F, 0.0F));
+        ponytail.addOrReplaceChild("ponytail_tip",
+                CubeListBuilder.create().texOffs(32, 16)
+                        .addBox(-1.8F, 0.0F, 0.0F, 3.6F, 4.5F, 2.8F),
+                PartPose.offset(0.0F, 10.5F, 4.0F));
 
         // Face-framing locks on both sides, extending below the jaw.
         head.addOrReplaceChild("hair_front_left",
@@ -280,6 +295,10 @@ public final class MarinModel extends EntityModel<MarinRenderState> {
         rearHairLeft.zRot = hairSway * 0.7F;
         rearHairRight.zRot = -hairSway * 0.7F;
         hairBack.zRot = -hairSway * 0.35F;
+        // The ponytail lags gently behind head movement and walking.
+        ponytail.zRot = -hairSway * 1.8F - walkSway * 0.035F;
+        ponytail.xRot = hairBounce - walkSway * 0.025F;
+        ponytailTip.zRot = hairSway * 0.8F;
         hairFrontLeft.zRot = hairSway * 0.55F;
         hairFrontRight.zRot = -hairSway * 0.55F;
         hairFrontLeft.xRot = hairBounce;
